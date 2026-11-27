@@ -1,16 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { BookOpen, X } from 'lucide-react'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { CAST, Person } from '../components/illustrations/Person'
 import { School } from '../components/illustrations/School'
 import type { SlideProps } from '../components/ui/SlideHeader'
 import { REFERENCES } from '../data/references'
 
 const SELECTED = ['Canabal Guzmán', 'Banco Interamericano', 'Congreso de Colombia', 'Ministerio de Educación Nacional (2025)', 'Procuraduría', 'Secretaría de Educación', 'Terán-Tejada', 'Yulianto', 'Astuti', 'Evans', 'Zenteno-Osorio', 'Acosta Núñez']
 const picked = REFERENCES.filter((r) => SELECTED.some((s) => r.short.startsWith(s)))
-const LEFT = ['estudianteA', 'docente', 'coordinadorConvivencia', 'estudianteB']
-const RIGHT = ['psicorientador', 'estudianteC', 'rector', 'estudianteD']
+const SchoolScene = lazy(() => import('../three/scenes/SchoolScene'))
 const CX = 960, CY = 370
 
 /** 15 · Cierre: la red de actores converge en una gestión integrada. */
@@ -31,18 +29,11 @@ export default function Slide15(_: SlideProps) {
         })}
       </svg>
 
-      <div className="absolute" style={{ left: CX - 200, top: CY - 200 }}><School width={400} delay={0.6} /></div>
-
-      {LEFT.map((k, i) => (
-        <motion.div key={k} className="walk absolute" style={{ top: CY + 40 - (i % 2) * 6 }} initial={{ left: -200 - i * 120 }} animate={{ left: CX - 520 + i * 70 }} transition={{ delay: 0.8 + i * 0.25, duration: 3.2, ease: 'easeOut' }}>
-          <Person look={CAST[k]} pose="walk" height={k.startsWith('estudiante') ? 130 : 160} />
-        </motion.div>
-      ))}
-      {RIGHT.map((k, i) => (
-        <motion.div key={k} className="walk absolute" style={{ top: CY + 40 - (i % 2) * 6 }} initial={{ left: 2100 + i * 120 }} animate={{ left: CX + 250 + i * 70 }} transition={{ delay: 0.8 + i * 0.25, duration: 3.2, ease: 'easeOut' }}>
-          <Person look={CAST[k]} pose="walk" height={k.startsWith('estudiante') ? 130 : 160} flip />
-        </motion.div>
-      ))}
+      <div className="absolute" style={{ left: CX - 620, top: 70, width: 1240, height: 560 }}>
+        <Suspense fallback={<div className="absolute" style={{ left: 420, top: 100 }}><School width={400} delay={0.2} /></div>}>
+          <SchoolScene variant="gather" />
+        </Suspense>
+      </div>
 
       <div className="absolute left-1/2 top-[60px] w-[1500px] -translate-x-1/2 text-center">
         <Rise delay={0.4}><p className="eyebrow">Gestión institucional integrada</p></Rise>

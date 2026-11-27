@@ -1,9 +1,11 @@
 import { motion } from 'motion/react'
 import { Bell, FolderOpen, GraduationCap, HeartPulse, Monitor, Users } from 'lucide-react'
 import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { CAST, Person } from '../components/illustrations/Person'
+import { lazy, Suspense } from 'react'
 import { School } from '../components/illustrations/School'
 import type { SlideProps } from '../components/ui/SlideHeader'
+
+const SchoolScene = lazy(() => import('../three/scenes/SchoolScene'))
 
 const CX = 1370, CY = 520, R = 360
 const CHIPS = [
@@ -62,18 +64,12 @@ export default function Slide01(_: SlideProps) {
         </g>
       </svg>
 
-      <div className="absolute" style={{ left: CX - 270, top: CY - 210 }}><School width={540} delay={0.5} /></div>
-
-      {/* Personajes llegando al colegio */}
-      <motion.div className="walk absolute" style={{ top: CY + 62 }} initial={{ left: CX - 560 }} animate={{ left: CX - 175 }} transition={{ delay: 1.2, duration: 4.2, ease: 'easeOut' }}>
-        <div className="flex items-end gap-1">
-          <Person look={CAST.estudianteA} pose="walk" height={118} />
-          <Person look={CAST.estudianteB} pose="walk" height={124} />
-        </div>
-      </motion.div>
-      <motion.div className="absolute" style={{ left: CX + 95, top: CY + 46 }} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.4, duration: 0.9 }}>
-        <Person look={CAST.docente} pose="wave" height={140} flip />
-      </motion.div>
+      {/* Colegio y comunidad en 3D (con respaldo ilustrado mientras carga) */}
+      <div className="absolute overflow-hidden rounded-full" style={{ left: CX - 330, top: CY - 330, width: 660, height: 660 }}>
+        <Suspense fallback={<div className="absolute" style={{ left: 60, top: 120 }}><School width={540} delay={0.2} /></div>}>
+          <SchoolScene variant="cover" />
+        </Suspense>
+      </div>
 
       {CHIPS.map(({ t, Icon, a, c }, i) => {
         const rad = (a * Math.PI) / 180

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { siMysql, siPython, siReact } from 'simple-icons'
 import { EASE, MaskText } from '../components/animations/Reveal'
 import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
@@ -58,12 +58,10 @@ function Typed({ text, delay }: { text: string; delay: number }) {
 /** Paquete que viaja por la tubería entre capas. */
 function Packet({ from, to, label, color, delay, up = false }: { from: number; to: number; label: string; color: string; delay: number; up?: boolean }) {
   return (
-    <motion.div className="absolute z-20 flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-1.5 font-grotesk text-[16px] font-bold text-white shadow-lg"
-      style={{ left: PIPE_X, background: color, translate: '-50% -50%' }}
-      initial={{ top: from, opacity: 0, scale: 0.6 }} animate={{ top: [from, to], opacity: [0, 1, 1, 0], scale: [0.6, 1, 1, 0.8] }}
-      transition={{ duration: 2.2, delay, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}>
-      <span className="text-[18px]">{up ? "↑" : "↓"}</span> {label}
-    </motion.div>
+    <div className="packet absolute z-20 flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2 font-grotesk text-[19px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(21,50,79,.6)]"
+      style={{ left: PIPE_X, top: from, background: color, translate: '-50% -50%', '--from': `${from}px`, '--to': `${to}px`, animationDelay: `${delay}s` } as CSSProperties}>
+      <span className="text-[20px]">{up ? '↑' : '↓'}</span> {label}
+    </div>
   )
 }
 

@@ -106,3 +106,12 @@ body { font-family: var(--font-sans); }
 .pulse-ring { animation: pulse-ring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 
 
+
+/* Paquetes de datos que viajan entre capas (escena 12) */
+@keyframes packet-move {
+  0% { top: var(--from); opacity: 0; scale: .6; }
+  12% { opacity: 1; scale: 1; }
+  82% { opacity: 1; scale: 1; }
+  100% { top: var(--to); opacity: 0; scale: .8; }
+}
+.packet { animation: packet-move 3s ease-in-out infinite both; }
