@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import type { SlideProps } from '../components/ui/SlideHeader'
 import Slide01 from './Slide01'
 import Slide02 from './Slide02'
 import Slide03 from './Slide03'
@@ -16,7 +17,7 @@ import Slide14 from './Slide14'
 import Slide15 from './Slide15'
 
 /** Cada diapositiva es un componente independiente. */
-export const SLIDE_COMPONENTS: ComponentType[] = [
+export const SLIDE_COMPONENTS: ComponentType<SlideProps>[] = [
   Slide01, Slide02, Slide03, Slide04, Slide05, Slide06, Slide07, Slide08,
   Slide09, Slide10, Slide11, Slide12, Slide13, Slide14, Slide15,
 ]

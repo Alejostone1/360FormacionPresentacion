@@ -1,12 +1,14 @@
-# Presentación interactiva · Sistema de bienestar y convivencia estudiantil
+# Convivencia 360 · Presentación interactiva
 
-Presentación académica web de **15 escenas** del anteproyecto *“Desarrollo de un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas”* (Universidad Católica de Pereira, octubre de 2026).
+Experiencia web de **15 escenas** con personajes ilustrados, motion design y un **simulador jugable** (escena 8) del anteproyecto *“Desarrollo de un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas”* (Universidad Católica de Pereira, octubre de 2026).
 
 Autores: Sebastián Patiño, Kevin Quiroga y Sophia Vanegas.
 
 ## Tecnologías
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (Framer Motion) · Lucide React · SVG y Canvas animados.
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (Framer Motion) · Lucide React · SVG y Canvas animados. Los personajes y escenarios son ilustraciones vectoriales propias animadas con CSS y Motion; la profundidad 3D se logra con perspectiva CSS, sin Three.js, para mantener la carga ligera.
+
+Paleta clara (marfil, azul marino, azul, teal y salvia) tomada de la imagen de referencia. La versión oscura anterior quedó en la etiqueta git `v1-oscura`.
 
 ## Ejecutar en local
 
@@ -23,7 +25,8 @@ npm run preview    # sirve la compilación de producción
 
 | Acción | Teclado / ratón |
 | --- | --- |
-| Siguiente / anterior | `→` `←`, `Espacio`, `RePág` `AvPág`, botones inferiores o deslizar en móvil |
+| Siguiente / anterior paso | `→` `←`, `Espacio`, botones inferiores o deslizar en móvil (cada escena se construye por pasos) |
+| Saltar de escena | `RePág` / `AvPág` |
 | Primera / última | `Inicio` / `Fin` |
 | Índice de secciones | `M` o el botón de cuadrícula |
 | Pantalla completa | `F` o el botón de expandir |
@@ -37,12 +40,14 @@ Cada diapositiva tiene su URL (`/#/01` … `/#/15`), así que recargar mantiene 
 src/
   App.tsx                    controlador global (navegación, escenario 16:9, transiciones)
   components/
-    animations/              revelado por máscara, conteo, red de partículas (canvas)
+    animations/              revelado por máscara, conteo, luces y partículas ambientales
     navigation/              barra de progreso, controles, índice
-    transitions/             transiciones cinematográficas y barrido de luz
+    transitions/             transiciones de cámara entre escenas
     ui/                      encabezado de escena y notas de fuente
   data/                      guion, módulos del alcance, bibliografía
   hooks/                     navegación, escala del escenario, pantalla completa
+  components/illustrations/  personajes, colegio, oficina y expediente (SVG animado)
+  simulator/                 simulador Convivencia 360: estado, escenarios y expediente (datos ficticios)
   slides/Slide01…Slide15.tsx una escena por componente
   styles/index.css           tema (paleta y tipografías)
 ```
@@ -52,6 +57,10 @@ El escenario se diseña a 1920×1080 y se escala para mantener la proporción 16
 ## Despliegue
 
 Configurado para Vercel (`vercel.json`): `npm run build`, salida en `dist/`.
+
+## Simulador (escena 8)
+
+Cuatro escenarios jugables sin backend: reporte de convivencia, intervención por roles, seguimiento con alertas y escalamiento, y panel de indicadores. Todos los datos son ficticios y demostrativos; el simulador ilustra el flujo propuesto y no constituye un procedimiento normativo ni un dictamen profesional.
 
 ## Nota de contenido
 

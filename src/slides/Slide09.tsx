@@ -1,117 +1,92 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
-import { CountUp } from '../components/animations/CountUp'
-import { DrawLine, EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader } from '../components/ui/SlideHeader'
+import { Laptop } from 'lucide-react'
+import { useState } from 'react'
+import { EASE, MaskText } from '../components/animations/Reveal'
+import { CAST, Person } from '../components/illustrations/Person'
+import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
 
-const CATS = [
-  {
-    t: 'Descartados o no directamente aplicables', short: 'Descartados', color: '#8FA3B8',
-    why: 'Distanciamiento contextual: bienestar universitario, egresados o consejería sin flujos de convivencia escolar.',
-    studies: ['Murillo-Vargas et al. (2021)', 'Universidad de Nariño – SIRED (2025)', 'Balmores et al. (2024)', 'Peralta y Ramirez (2026)'],
-  },
-  {
-    t: 'Aportan parcialmente', short: 'Parciales', color: '#2878F0',
-    why: 'Sustento teórico, normativo y procedimental, sin implementar una plataforma web de gestión de casos.',
-    studies: ['Fernández Suárez et al. (2024)', 'Arias Arias (2023)', 'Ghasemisarukolai et al. (2026)', 'Medina Carbajal y Ortega Cabrejos (2025)', 'Nygaard et al. (2024)', 'Keeton et al. (2024)'],
-  },
-  {
-    t: 'Directamente relacionados', short: 'Corpus central', color: '#38D9F5',
-    why: 'Articulan la variable tecnológica (sistemas web, roles, bases de datos) con la variable educativa y psicosocial.',
-    studies: ['Canabal Guzmán et al. (2026)', 'Zenteno-Osorio y Leal-Soto (2023)', 'Acosta Núñez (2021)', 'Arias Ortiz et al. – BID (2023)', 'Evans et al. (2022)', 'Terán-Tejada et al. (2023)', 'Astuti et al. (2026)', 'Meyer et al. (2025)', 'Abduraham et al. (2026)', 'Yulianto y Khoirunnisya (2026)'],
-  },
+const DIMS = [
+  { k: 'Paradigma', v: 'Positivista', c: '#2A5DA8', bg: '#DEE8F5', d: 'Estudio sistemático a partir de información verificable: tiempos de registro y consulta, disponibilidad de la información y cumplimiento de procedimientos.' },
+  { k: 'Enfoque', v: 'Mixto', c: '#2B7F7C', bg: '#D8EDE3', d: 'Combina técnicas cualitativas y cuantitativas para comprender la problemática desde diferentes perspectivas.' },
+  { k: 'Propósito', v: 'Aplicado', c: '#5DA687', bg: '#E6F2E9', d: 'Usa el conocimiento para proponer una solución tecnológica a una problemática concreta de las instituciones.' },
+  { k: 'Alcance', v: 'Correlacional', c: '#E9A23B', bg: '#F8EACB', d: 'Principalmente correlacional, complementado con componentes exploratorios y descriptivos.' },
 ]
-const DOTS = CATS.flatMap((c, ci) => c.studies.map((s, k) => ({ ci, k, s })))
-const SOURCES = ['Google Scholar', 'SciELO', 'Saber UCV', 'Ciencia Latina', 'BID', 'Repositorio UNAD', 'SIRED – U. de Nariño']
-const FIELDS = ['Título', 'Autores', 'Año', 'Tipología', 'Resumen analítico', 'Palabras clave', 'Variables independientes', 'Variable dependiente']
+const FLOWS = [
+  { t: 'Cualitativo', items: ['Entrevistas', 'Preguntas abiertas', 'Observación de procesos'], y: 640, c: '#2B7F7C' },
+  { t: 'Cuantitativo', items: ['Encuestas estructuradas', 'Frecuencias de respuesta', 'Tiempos de atención y seguimiento', 'Registros con dificultades de consulta'], y: 880, c: '#2A5DA8' },
+]
 
-const CL = [{ x: 170, y: 330 }, { x: 480, y: 330 }, { x: 800, y: 330 }]
-
-/** 09 · Estado del arte: revisión de antecedentes */
-export default function Slide09() {
-  const [sorted, setSorted] = useState(false)
-  const [sel, setSel] = useState<number>(2)
-  useEffect(() => { const t = setTimeout(() => setSorted(true), 2200); return () => clearTimeout(t) }, [])
-
-  const dotPos = (d: (typeof DOTS)[number], idx: number) => {
-    if (!sorted) return { x: 80 + (idx % 5) * 200, y: 120 + Math.floor(idx / 5) * 110 }
-    const c = CL[d.ci]
-    const n = CATS[d.ci].studies.length
-    const a = (d.k / n) * Math.PI * 2 - Math.PI / 2
-    const r = n > 6 ? 105 : n > 4 ? 80 : 60
-    return { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }
-  }
-
+/** 09 · Metodología: cuatro dimensiones y dos flujos que convergen en el desarrollo del sistema. */
+export default function Slide09({ step }: SlideProps) {
+  const [hov, setHov] = useState<number | null>(null)
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={9} />
-      <div className="absolute left-[96px] top-[150px] w-[720px]">
-        <p className="eyebrow mb-4">Estado del arte · Revisión de antecedentes</p>
-        <MaskText text="Cómo se revisó la literatura" className="font-display text-[54px] font-semibold leading-tight tracking-[-0.02em]" />
-        <div className="mt-10 flex gap-14">
-          <Rise delay={0.5}>
-            <p className="font-display text-[96px] font-semibold leading-none tracking-[-0.04em] text-cyan"><CountUp to={20} delay={0.6} duration={1.6} /></p>
-            <p className="mt-2 font-grotesk text-[14px] uppercase tracking-[0.25em] text-steel">Estudios recopilados</p>
-          </Rise>
-          <Rise delay={0.7}>
-            <p className="font-display text-[80px] font-semibold leading-none tracking-[-0.04em]">2021<span className="text-steel/50">–</span>2026</p>
-            <p className="mt-2 font-grotesk text-[14px] uppercase tracking-[0.25em] text-steel">Período de publicación</p>
-          </Rise>
-        </div>
-        <DrawLine delay={1} className="my-8 w-[640px]" />
-        <Rise delay={1.1}>
-          <p className="font-grotesk text-[13px] uppercase tracking-[0.25em] text-steel">Fuentes · español e inglés</p>
-          <p className="mt-2 font-manrope text-[20px] leading-snug text-frost/85">{SOURCES.join(' · ')}</p>
-        </Rise>
-        <Rise delay={1.3} className="mt-7">
-          <p className="font-grotesk text-[13px] uppercase tracking-[0.25em] text-steel">Matriz de análisis de variables (Excel)</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {FIELDS.map((f) => <span key={f} className="border border-white/15 px-3 py-1 font-manrope text-[16px] text-frost/80">{f}</span>)}
-          </div>
-        </Rise>
+      <div className="absolute left-[110px] top-[110px] w-[700px]">
+        <SlideHeader id={9} label="Metodología de investigación" />
+        <MaskText text="Medir el proceso y escuchar a quienes lo viven" stagger={0.06} delay={0.3} highlight={[1, 2, 5]} className="title-xl mt-6 text-[60px] leading-[1.05]" />
       </div>
 
-      {/* Matriz de conocimiento → clasificación */}
-      <div className="absolute left-[860px] top-[230px] h-[560px] w-[980px]">
-        <svg viewBox="0 0 980 560" className="absolute inset-0 h-full w-full" aria-hidden>
-          {CL.map((c, i) => (
-            <motion.circle key={i} cx={c.x} cy={c.y} r={i === 2 ? 145 : i === 1 ? 118 : 95} fill="none" stroke={CATS[i].color}
-              strokeOpacity={sel === i ? 0.7 : 0.2} strokeDasharray="4 8"
-              initial={{ opacity: 0 }} animate={{ opacity: sorted ? 1 : 0 }} transition={{ duration: 1 }} />
-          ))}
-        </svg>
-        {DOTS.map((d, idx) => {
-          const p = dotPos(d, idx)
-          return (
-            <motion.span key={d.s} title={d.s} className="absolute h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{ background: sorted ? CATS[d.ci].color : '#F4F7FB', boxShadow: sorted && d.ci === 2 ? '0 0 18px rgba(56,217,245,.7)' : 'none' }}
-              initial={{ opacity: 0, scale: 0, left: p.x, top: p.y }}
-              animate={{ opacity: sorted && sel !== d.ci ? 0.45 : 1, scale: 1, left: p.x, top: p.y }}
-              transition={{ duration: sorted ? 1.2 : 0.5, delay: sorted ? idx * 0.025 : 0.6 + idx * 0.04, ease: EASE }} />
-          )
-        })}
-        {!sorted && <Rise delay={0.8} className="absolute left-[80px] top-[30px] font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel">Matriz de 20 estudios</Rise>}
-        {CATS.map((c, i) => (
-          <motion.button key={c.t} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} aria-pressed={sel === i}
-            className="absolute w-[300px] -translate-x-1/2 text-center" style={{ left: CL[i].x, top: 500 }}
-            initial={{ opacity: 0 }} animate={{ opacity: sorted ? 1 : 0 }} transition={{ delay: 0.6 + i * 0.15 }}>
-            <p className="font-display text-[44px] font-semibold leading-none" style={{ color: c.color }}>{c.studies.length}</p>
-            <p className={`mt-1 font-manrope text-[18px] font-semibold ${sel === i ? 'text-frost' : 'text-frost/60'}`}>{c.t}</p>
+      {/* Cuatro dimensiones superpuestas */}
+      <div className="absolute left-[860px] top-[110px] flex">
+        {DIMS.map((d, i) => (
+          <motion.button key={d.k} type="button" onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(i)} onBlur={() => setHov(null)}
+            className="relative -ml-10 grid h-[270px] w-[270px] place-items-center rounded-full text-center first:ml-0" style={{ background: d.bg, zIndex: hov === i ? 10 : 4 - i }}
+            initial={{ scale: 0, opacity: 0 }} animate={{ scale: hov === i ? 1.12 : 1, opacity: 1, y: hov === i ? -10 : [0, -8, 0] }}
+            transition={{ scale: { delay: hov === null ? 0.5 + i * 0.18 : 0, type: 'spring', stiffness: 140, damping: 13 }, y: hov === i ? { duration: 0.3 } : { duration: 5 + i, repeat: Infinity, ease: 'easeInOut' } }}>
+            <div className="px-8">
+              <p className="font-grotesk text-[13px] font-bold uppercase tracking-[0.22em]" style={{ color: d.c }}>{d.k}</p>
+              <p className="font-display text-[33px] font-extrabold leading-tight text-navy">{d.v}</p>
+              <AnimatePresence>
+                {hov === i ? (
+                  <motion.p className="mt-1 text-[14px] leading-snug text-ink" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>{d.d}</motion.p>
+                ) : i === 3 ? <p className="text-[14px] text-muted">+ exploratorio y descriptivo</p> : null}
+              </AnimatePresence>
+            </div>
           </motion.button>
         ))}
       </div>
 
-      <div className="absolute bottom-[100px] left-[860px] w-[980px]">
-        <AnimatePresence mode="wait">
-          {sorted && (
-            <motion.div key={sel} className="border-l-2 pl-6" style={{ borderColor: CATS[sel].color }}
-              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
-              <p className="font-manrope text-[18px] leading-snug text-frost/75">{CATS[sel].why}</p>
-              <p className="mt-2 font-manrope text-[16px] leading-snug text-steel">{CATS[sel].studies.join(' · ')}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {/* Flujos */}
+      <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        {step >= 1 && FLOWS.map((f, i) => {
+          const d = `M 610 ${f.y} C 980 ${f.y}, 1060 760, 1400 760`
+          return (
+            <g key={f.t}>
+              <motion.path d={d} fill="none" stroke={f.c} strokeOpacity=".18" strokeWidth="46" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: i * 0.2, duration: 1.4, ease: EASE }} />
+              <motion.path d={d} fill="none" stroke={f.c} strokeWidth="4" className="flow-dash" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} />
+              {[0, 1, 2].map((k) => (
+                <motion.circle key={k} r="9" fill={f.c} initial={{ offsetDistance: '0%' } as never} animate={{ offsetDistance: '100%' } as never}
+                  style={{ offsetPath: `path('${d}')` } as never} transition={{ duration: 3, repeat: Infinity, delay: 1.4 + k, ease: 'linear' }} />
+              ))}
+            </g>
+          )
+        })}
+      </svg>
+      <AnimatePresence>
+        {step >= 1 && FLOWS.map((f, i) => (
+          <motion.div key={f.t} className="absolute left-[110px] flex w-[480px] -translate-y-1/2 items-center gap-4" style={{ top: f.y }}
+            initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ delay: i * 0.2, duration: 0.7 }}>
+            <div className="flex shrink-0 items-end">
+              {i === 0 ? (<><Person look={CAST.psicorientador} height={120} talking /><Person look={CAST.estudianteC} height={100} flip /></>) : <Person look={CAST.docente} height={120} />}
+            </div>
+            <div>
+              <p className="font-display text-[30px] font-extrabold" style={{ color: f.c }}>{f.t}</p>
+              <p className="text-[16px] leading-snug text-ink">{f.items.join(' · ')}</p>
+            </div>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+      <AnimatePresence>
+        {step >= 2 && (
+          <motion.div className="absolute left-[1400px] top-[760px] flex -translate-y-1/2 items-center gap-5" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 13 }}>
+            <span className="organic grid h-[150px] w-[150px] place-items-center text-white" style={{ background: 'radial-gradient(circle at 30% 25%, #3D78C4, #15324F)' }}><Laptop size={58} /></span>
+            <div className="w-[300px]">
+              <p className="font-display text-[28px] font-extrabold leading-tight text-navy">Desarrollo del sistema</p>
+              <p className="mt-1 text-[16px] leading-snug text-ink">Necesidades funcionales y criterios de mejora que orientan el diseño.</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

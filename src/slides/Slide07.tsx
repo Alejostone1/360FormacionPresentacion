@@ -1,112 +1,97 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { BookOpenCheck, Brain, ClipboardList, Crown, FileText, HeartHandshake, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader } from '../components/ui/SlideHeader'
-
-const ROLES = [
-  { name: 'Coordinador de convivencia', Icon: ClipboardList, items: ['Revisa y analiza los casos reportados por los docentes', 'Clasifica el nivel de atención (leve, moderado, grave)', 'Define primeras acciones, asigna responsables y deriva el caso', 'Hace seguimiento a los tiempos de respuesta y administra el sistema'] },
-  { name: 'Coordinador académico', Icon: BookOpenCheck, items: ['Sigue el desempeño académico del estudiante (asistencia, rendimiento, comportamiento)', 'Aporta observaciones académicas al expediente (p. ej., riesgo de deserción)', 'Registra recomendaciones o ajustes académicos derivados del caso'] },
-  { name: 'Psicorientador / psicólogo', Icon: Brain, items: ['Registra entrevistas y valoraciones profesionales', 'Define recomendaciones y plan de intervención', 'Registra sesiones de seguimiento y evolución', 'Realiza el cierre técnico con dictamen profesional'] },
-  { name: 'Rector', Icon: Crown, items: ['Revisa el historial completo del expediente digital', 'Autoriza actuaciones administrativas o disciplinarias', 'Genera reportes para entidades externas y escala el caso cuando la normativa lo exige', 'Consulta indicadores consolidados de convivencia'] },
-  { name: 'Director de grupo', Icon: Users, items: ['Primer punto de contacto del estudiante dentro de su grupo', 'Reporta y sigue de cerca la situación del estudiante', 'Se comunica con acudientes o familia sobre el proceso', 'Aporta información contextual al expediente'] },
-  { name: 'Docente de apoyo', Icon: HeartHandshake, items: ['Seguimiento pedagógico de estudiantes con discapacidad o necesidades educativas especiales', 'Elabora y actualiza el PIAR (Decreto 1421 de 2017)', 'Registra ajustes razonables y estrategias pedagógicas', 'Aporta la perspectiva pedagógica, diferenciada de la clínica'] },
-]
+import { EASE, MaskText } from '../components/animations/Reveal'
+import { CAST, Person } from '../components/illustrations/Person'
+import { CaseFolder } from '../components/illustrations/School'
+import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
+import { ROLES } from '../data/roles'
 
 const FLOW = ['Reporte', 'Clasificación', 'Asignación', 'Intervención', 'Seguimiento', 'Cierre o escalamiento']
-
-const CX = 500, CY = 530, R = 240
+const CX = 600, CY = 520, RX = 410, RY = 170
 const pos = (i: number) => {
-  const a = (i / ROLES.length) * Math.PI * 2 - Math.PI / 2
-  return { x: CX + Math.cos(a) * R, y: CY + Math.sin(a) * R }
+  const a = Math.PI + (i / (ROLES.length - 1)) * Math.PI
+  return { x: CX + Math.cos(a) * RX, y: CY - Math.sin(a) * RY }
 }
 
-/** 07 · Roles institucionales y flujo de atención */
-export default function Slide07() {
+/** 07 · Roles institucionales alrededor del expediente y flujo de atención. */
+export default function Slide07({ step }: SlideProps) {
   const [sel, setSel] = useState(0)
-  const [step, setStep] = useState(0)
+  const [f, setF] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setStep((s) => (s + 1) % FLOW.length), 1600)
+    if (step < 1) return
+    const t = setInterval(() => setF((s) => (s + 1) % FLOW.length), 1500)
     return () => clearInterval(t)
-  }, [])
+  }, [step])
   const r = ROLES[sel]
-
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={7} />
-      <div className="absolute left-[96px] top-[150px]">
-        <MaskText text="Roles institucionales" className="font-display text-[56px] font-semibold tracking-[-0.02em]" />
+      <div className="absolute left-[110px] top-[110px]">
+        <SlideHeader id={7} label="Roles y flujo de atención" />
+        <MaskText text="Un expediente, seis responsables" stagger={0.06} delay={0.3} highlight={[3, 4]} className="title-xl mt-6 text-[64px]" />
       </div>
 
       <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#8FA3B8" strokeOpacity=".15" />
+        <ellipse cx={CX} cy={CY + 230} rx={RX + 60} ry="60" fill="#E7DDCD" opacity=".5" />
         {ROLES.map((_, i) => {
-          const p = pos(i); const on = sel === i
-          return (
-            <g key={i}>
-              <motion.line x1={CX} y1={CY} x2={p.x} y2={p.y} stroke={on ? '#38D9F5' : '#2878F0'} strokeOpacity={on ? 1 : 0.35} strokeWidth={on ? 2 : 1}
-                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.8 + i * 0.1, duration: 0.8 }} />
-              <line x1={p.x} y1={p.y} x2={CX} y2={CY} stroke="#38D9F5" strokeWidth="2" className="flow-dash" opacity={on ? 0.9 : 0.25} />
-            </g>
-          )
+          const p = pos(i)
+          return <motion.path key={i} d={`M ${CX} ${CY - 20} Q ${(CX + p.x) / 2} ${CY - 120} ${p.x} ${p.y - 40}`} fill="none"
+            stroke={sel === i ? '#2B7F7C' : '#15324F'} strokeOpacity={sel === i ? 0.8 : 0.15} strokeWidth={sel === i ? 3 : 2} className="flow-dash"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9 + i * 0.1 }} />
         })}
       </svg>
 
-      <motion.div className="absolute flex flex-col items-center justify-center rounded-full border border-cyan/50 bg-tech/50 text-center backdrop-blur"
-        style={{ left: CX - 95, top: CY - 95, width: 190, height: 190, boxShadow: '0 0 70px rgba(56,217,245,.3)' }}
-        initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.5, type: 'spring', stiffness: 100, damping: 14 }}>
-        <FileText size={38} strokeWidth={1.4} className="text-cyan" />
-        <p className="mt-2 font-display text-[20px] font-semibold leading-tight">Expediente<br />digital</p>
+      <motion.div className="absolute" style={{ left: CX - 70, top: CY - 120 }} initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0, y: [0, -12, 0] }}
+        transition={{ scale: { delay: 0.5, type: 'spring', stiffness: 120, damping: 12 }, y: { duration: 4, repeat: Infinity, ease: 'easeInOut' } }}>
+        <CaseFolder size={140} label="EXP-001" />
       </motion.div>
 
-      {ROLES.map(({ name, Icon }, i) => {
-        const p = pos(i); const on = sel === i
+      {ROLES.map((role, i) => {
+        const p = pos(i), on = sel === i
         return (
-          <motion.button key={name} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} aria-pressed={on}
-            className="group absolute flex w-[210px] flex-col items-center text-center" style={{ left: p.x - 105, top: p.y - 36 }}
-            initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1 + i * 0.12, duration: 0.7, ease: EASE }}>
-            <span className={`grid h-[72px] w-[72px] place-items-center rounded-full border-2 transition ${on ? 'border-cyan bg-electric/30 text-cyan shadow-[0_0_30px_rgba(56,217,245,.6)]' : 'border-frost/25 bg-night text-frost/80 group-hover:border-cyan/60'}`}>
-              <Icon size={28} strokeWidth={1.5} />
-            </span>
-            <span className={`mt-2 font-manrope text-[17px] font-semibold leading-tight ${on ? 'text-frost' : 'text-frost/70'}`}>{name}</span>
+          <motion.button key={role.name} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} aria-pressed={on}
+            className="absolute flex -translate-x-1/2 flex-col items-center" style={{ left: p.x, top: p.y - 40 }}
+            initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: on ? -14 : 0, scale: on ? 1.12 : 1 }} transition={{ delay: on ? 0 : 0.8 + i * 0.12, type: 'spring', stiffness: 170, damping: 16 }}>
+            <Person look={CAST[role.cast]} height={190} pose={on ? 'wave' : 'stand'} talking={on} flip={p.x > CX} />
+            <span className={`chip mt-1 whitespace-nowrap px-4 py-1.5 font-display text-[15px] font-extrabold transition ${on ? '!bg-teal text-white' : 'text-navy'}`}>{role.short}</span>
           </motion.button>
         )
       })}
 
-      <div className="absolute left-[1020px] top-[260px] w-[800px]">
+      {/* Burbuja del rol */}
+      <div className="absolute left-[1160px] top-[220px] w-[670px]">
         <AnimatePresence mode="wait">
-          <motion.div key={sel} initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -16, filter: 'blur(8px)' }} transition={{ duration: 0.4, ease: EASE }}>
-            <p className="font-grotesk text-[14px] uppercase tracking-[0.3em] text-cyan">Rol {String(sel + 1).padStart(2, '0')} / 06</p>
-            <h3 className="mt-3 font-display text-[46px] font-semibold leading-tight tracking-[-0.02em]">{r.name}</h3>
-            <ul className="mt-7 space-y-4">
-              {r.items.map((it) => (
-                <li key={it} className="flex gap-4 font-manrope text-[22px] leading-snug text-frost/85"><span className="mt-[11px] h-[6px] w-[6px] shrink-0 rotate-45 bg-cyan" />{it}</li>
+          <motion.div key={sel} className="float-card relative px-10 py-8" initial={{ opacity: 0, scale: 0.85, x: -40 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.45, ease: EASE }}>
+            <span className="absolute -left-4 top-16 h-8 w-8 rotate-45 rounded-[6px] bg-white/80" />
+            <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.22em] text-teal">Rol {sel + 1} de 6</p>
+            <h3 className="mt-2 font-display text-[40px] font-extrabold leading-tight text-navy">{r.name}</h3>
+            <ul className="mt-5 space-y-3">
+              {r.items.map((it, k) => (
+                <motion.li key={it} className="flex gap-3 text-[20px] leading-snug text-ink" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + k * 0.08 }}>
+                  <span className="mt-[8px] h-2.5 w-2.5 shrink-0 rounded-full bg-sage" />{it}
+                </motion.li>
               ))}
             </ul>
           </motion.div>
         </AnimatePresence>
-        <Rise delay={1.6} className="mt-10 border-t border-white/10 pt-5">
-          <p className="font-manrope text-[19px] leading-snug text-frost/70">
-            Ningún caso queda bajo la gestión exclusiva de un único rol: cada expediente surte un <span className="text-cyan">flujo de actuaciones sucesivas y/o paralelas</span> entre los distintos actores, según el tipo y la gravedad de la situación.
-          </p>
-        </Rise>
+        <p className="mt-5 px-2 text-[17px] leading-snug text-muted">Ningún caso queda bajo la gestión exclusiva de un único rol: cada expediente surte actuaciones sucesivas y/o paralelas entre los actores.</p>
       </div>
 
-      {/* Secuencia de atención */}
-      <Rise delay={1.8} className="absolute bottom-[110px] left-[96px] w-[1728px]">
-        <p className="mb-4 font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel">Flujo de atención del expediente</p>
-        <div className="relative flex items-center justify-between">
-          <div className="absolute left-0 right-0 top-1/2 h-px bg-white/10" />
-          <motion.div className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-electric to-cyan"
-            animate={{ width: `${(step / (FLOW.length - 1)) * 100}%` }} transition={{ duration: 0.8, ease: EASE }} />
-          {FLOW.map((f, i) => (
-            <button key={f} type="button" onClick={() => setStep(i)}
-              className={`relative z-10 border px-5 py-2.5 font-manrope text-[19px] font-semibold transition ${i <= step ? 'border-cyan/70 bg-night text-frost' : 'border-white/10 bg-night text-frost/45'} ${i === step ? 'shadow-[0_0_28px_rgba(56,217,245,.45)]' : ''}`}>
-              {f}
-            </button>
-          ))}
-        </div>
-      </Rise>
+      {/* Flujo de atención */}
+      <AnimatePresence>
+        {step >= 1 && (
+          <motion.div className="absolute bottom-[110px] left-[110px] w-[1700px]" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ duration: 0.8, ease: EASE }}>
+            <div className="relative flex items-center justify-between rounded-full bg-white/70 px-4 py-3 shadow-[0_24px_60px_-30px_rgba(21,50,79,.5)]">
+              {FLOW.map((t, i) => (
+                <div key={t} className="relative z-10 flex items-center">
+                  <motion.span className="rounded-full px-5 py-2.5 font-display text-[19px] font-extrabold"
+                    animate={{ backgroundColor: i <= f ? '#2B7F7C' : 'rgba(255,255,255,0)', color: i <= f ? '#FFFFFF' : '#6B7C8F', scale: i === f ? 1.08 : 1 }} transition={{ duration: 0.4 }}>{t}</motion.span>
+                  {i < FLOW.length - 1 && <span className="mx-3 text-[22px] text-sage">→</span>}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

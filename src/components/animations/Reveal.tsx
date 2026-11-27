@@ -15,7 +15,7 @@ export function MaskText({
       variants={{ show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}>
       {words.map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom" style={{ paddingBottom: '0.08em', marginBottom: '-0.08em' }}>
-          <motion.span className={`inline-block ${highlight.includes(i) ? 'text-cyan' : ''}`}
+          <motion.span className={`inline-block ${highlight.includes(i) ? 'grad-text' : ''}`}
             variants={{ hidden: { y: '110%', rotate: 4 }, show: { y: '0%', rotate: 0, transition: { duration: 0.9, ease: EASE } } }}>
             {w}{i < words.length - 1 ? ' ' : ''}
           </motion.span>

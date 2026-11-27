@@ -1,98 +1,91 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
-import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader } from '../components/ui/SlideHeader'
+import { Database, Monitor, Server } from 'lucide-react'
+import { EASE, MaskText } from '../components/animations/Reveal'
+import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
 
-const CONCEPTS = [
-  { n: 'SIGED', full: 'Sistemas de Información y Gestión Educativa', x: 120, y: 120, d: 'Plataformas digitales integradas que superan el manejo fragmentado de registros en papel, permiten el seguimiento nominal a la trayectoria de cada estudiante y disponer de datos en tiempo real.', s: 'BID (2023)' },
-  { n: 'Convivencia escolar', full: 'Convivencia escolar', x: 420, y: 60, d: 'Interrelación pacífica, democrática y formativa entre los miembros de la comunidad educativa, orientada al respeto de los derechos humanos y a la prevención de la violencia escolar, el acoso y el ciberacoso.', s: 'Fernández Suárez et al. (2024); Medina Carbajal y Ortega Cabrejos (2025)' },
-  { n: 'Ruta de Atención Integral', full: 'Ruta de Atención Integral para la Convivencia Escolar', x: 700, y: 150, d: 'Establecida por la Ley 1620 de 2013 y el Decreto 1965 de 2013, conformada por los componentes de promoción, prevención, atención y seguimiento.', s: 'Congreso de Colombia (2013)' },
-  { n: 'Ley 1620 de 2013', full: 'Ley 1620 de 2013', x: 260, y: 260, d: 'Crea el Sistema Nacional de Convivencia Escolar. Su artículo 4 establece que las estadísticas e informes del sistema deben servir de base para reorientar las estrategias y programas de convivencia escolar.', s: 'Congreso de Colombia (2013)' },
-  { n: 'Decreto 1965 de 2013', full: 'Decreto 1965 de 2013', x: 560, y: 300, d: 'Junto con la Ley 1620, establece la Ruta de Atención Integral y la clasificación de situaciones Tipo I, II y III; contempla al Coordinador de Convivencia como responsable de liderar la Ruta.', s: 'Congreso de Colombia (2013)' },
-  { n: 'Decreto 1421 de 2017', full: 'Decreto 1421 de 2017', x: 80, y: 370, d: 'Integra la educación inclusiva al bienestar estudiantil mediante la formulación y el seguimiento del Plan Individual de Ajustes Razonables (PIAR), liderado por el docente de apoyo.', s: 'Meyer et al. (2025)' },
-  { n: 'MTSS', full: 'Sistemas de Apoyo de Niveles Múltiples', x: 380, y: 450, d: 'Exige coordinar intervenciones escalonadas entre docentes de aula, orientadores y profesionales de salud mental ante problemas socioemocionales, conductuales, consumo de SPA o violencia intrafamiliar.', s: 'Evans et al. (2022); Nygaard et al. (2024)' },
-  { n: 'Trazabilidad', full: 'Trazabilidad institucional', x: 690, y: 430, d: 'Registro cronológico e inalterable de todas las actuaciones, derivaciones y evidencias asociadas a un expediente desde su apertura hasta su cierre.', s: 'Acosta Núñez (2021); Keeton et al. (2024)' },
-  { n: 'RBAC', full: 'Control de acceso basado en roles', x: 200, y: 560, d: 'Restringe y adapta la visualización y edición de datos sensibles según las competencias de cada cargo institucional.', s: 'Abduraham et al. (2026)' },
-  { n: 'Alertas tempranas', full: 'Sistemas de alertas tempranas', x: 540, y: 580, d: 'Notifican automáticamente sobre casos críticos, reincidencias o vencimiento de los tiempos de respuesta, para tomar decisiones preventivas basadas en evidencia.', s: 'Canabal Guzmán et al. (2026)' },
+const LAYERS = [
+  { k: 'Frontend', tech: 'React', role: 'Capa de presentación', Icon: Monitor, c: '#2A5DA8', top: '#DEE8F5',
+    pts: ['Interfaces interactivas con componentes reutilizables y DOM Virtual', 'Dashboards adaptados a los permisos de cada rol', 'Formularios de registro y escalamiento, filtros e indicadores'] },
+  { k: 'Backend', tech: 'Python', role: 'Lógica de negocio · API REST', Icon: Server, c: '#2B7F7C', top: '#D8EDE3',
+    pts: ['API REST que comunica React con la base de datos', 'Autenticación y control de acceso basado en roles', 'Clasificación normativa, motor de alertas e informes PDF y Excel'] },
+  { k: 'Base de datos', tech: 'MySQL', role: 'Repositorio relacional centralizado', Icon: Database, c: '#E9A23B', top: '#F8EACB',
+    pts: ['RDBMS con SQL y propiedades ACID', 'Usuarios, roles, expedientes y actuaciones', 'PIAR, anexos y registros de auditoría'] },
 ]
-const LINKS: [number, number][] = [[0, 1], [1, 2], [1, 3], [3, 4], [2, 4], [3, 5], [0, 3], [5, 6], [6, 7], [4, 7], [6, 8], [7, 9], [8, 9], [2, 7], [0, 5]]
+const LY = [250, 470, 690]
 
-const RAI = ['Promoción', 'Prevención', 'Atención', 'Seguimiento']
-const TYPES = [
-  { t: 'Tipo I', d: 'Conflictos manejados inadecuadamente' },
-  { t: 'Tipo II', d: 'Agresiones escolares, bullying y ciberacosos repetitivos que no constituyen delito' },
-  { t: 'Tipo III', d: 'Conductas constitutivas de presuntos delitos' },
-]
+function LayerArt({ i }: { i: number }) {
+  if (i === 0) return (
+    <div className="flex h-full gap-3 p-5">
+      <div className="w-1/4 space-y-2">{[0, 1, 2, 3].map((k) => <div key={k} className={`h-3 rounded-full ${k === 1 ? 'bg-blue' : 'bg-white'}`} />)}</div>
+      <div className="flex flex-1 items-end gap-2">{[50, 75, 40, 90, 60, 80].map((h, k) => <motion.div key={k} className="flex-1 rounded-t-md bg-blue/70" initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.6 + k * 0.08 }} />)}</div>
+    </div>
+  )
+  if (i === 1) return (
+    <div className="grid h-full grid-cols-2 gap-3 p-5">{['Autenticación', 'Roles', 'Normativa', 'Alertas'].map((t) => <div key={t} className="grid place-items-center rounded-2xl bg-white/80 font-display text-[14px] font-extrabold text-teal">{t}</div>)}</div>
+  )
+  return (
+    <div className="grid h-full grid-cols-4 gap-2 p-5">{['usuarios', 'roles', 'expedientes', 'actuaciones', 'PIAR', 'anexos', 'auditoría'].map((t) => <div key={t} className="grid place-items-center rounded-xl bg-white/80 font-grotesk text-[11px] font-bold text-amber">{t}</div>)}</div>
+  )
+}
 
-/** 12 · Marco teórico: fundamentos conceptuales */
-export default function Slide12() {
-  const [sel, setSel] = useState(2)
-  const c = CONCEPTS[sel]
+/** 12 · Marco teórico: arquitectura cliente-servidor en tres capas isométricas. */
+export default function Slide12({ step }: SlideProps) {
+  const focus = Math.min(step, 2)
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={12} />
-      <div className="absolute left-[96px] top-[150px]">
-        <p className="eyebrow mb-3">Marco teórico · Fundamentos</p>
-        <MaskText text="Ecosistema conceptual" className="font-display text-[54px] font-semibold tracking-[-0.02em]" />
+      <div className="absolute left-[110px] top-[110px] w-[760px]">
+        <SlideHeader id={12} label="Marco teórico · Tecnologías" />
+        <MaskText text="Tres capas, una fuente institucional de información" stagger={0.06} delay={0.3} highlight={[4, 5]} className="title-xl mt-6 text-[58px] leading-[1.05]" />
+        <motion.p className="mt-6 text-[21px] leading-[1.5] text-ink" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
+          Arquitectura cliente-servidor desacoplada: las capas se comunican mediante HTTP/HTTPS y APIs REST, centralizan la información y permiten acceso concurrente desde cualquier navegador.
+        </motion.p>
       </div>
 
-      {/* Constelación de conceptos */}
-      <div className="absolute left-[96px] top-[290px] h-[620px] w-[900px]">
-        <svg viewBox="0 0 900 620" className="absolute inset-0 h-full w-full" aria-hidden>
-          {LINKS.map(([a, b], i) => {
-            const A = CONCEPTS[a], B = CONCEPTS[b]
-            const on = sel === a || sel === b
-            return <motion.line key={i} x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={on ? '#38D9F5' : '#8FA3B8'} strokeOpacity={on ? 0.8 : 0.18} strokeWidth={on ? 1.6 : 1}
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6 + i * 0.05, duration: 0.8 }} />
-          })}
-        </svg>
-        {CONCEPTS.map((k, i) => {
-          const on = sel === i
-          return (
-            <motion.button key={k.n} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} aria-pressed={on}
-              className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center" style={{ left: k.x, top: k.y }}
-              initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 + i * 0.07, duration: 0.6, ease: EASE }}>
-              <span className={`h-4 w-4 rounded-full border-2 transition ${on ? 'border-cyan bg-cyan shadow-[0_0_24px_#38D9F5]' : 'border-frost/50 bg-night'}`} />
-              <span className={`mt-2 whitespace-nowrap font-manrope text-[19px] font-semibold transition ${on ? 'text-cyan' : 'text-frost/80'}`}>{k.n}</span>
-            </motion.button>
-          )
-        })}
-      </div>
-
-      {/* Panel explicativo */}
-      <div className="absolute left-[1080px] top-[290px] w-[744px]">
-        <AnimatePresence mode="wait">
-          <motion.div key={sel} className="border-l-2 border-cyan pl-9"
-            initial={{ opacity: 0, x: 24, filter: 'blur(8px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: -16, filter: 'blur(8px)' }} transition={{ duration: 0.4, ease: EASE }}>
-            <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel">Concepto</p>
-            <h3 className="mt-2 font-display text-[40px] font-semibold leading-tight tracking-[-0.02em]">{c.full}</h3>
-            <p className="mt-5 font-manrope text-[22px] leading-[1.5] text-frost/85">{c.d}</p>
-            <p className="mt-4 font-grotesk text-[14px] text-steel">{c.s}</p>
+      {/* Pila isométrica */}
+      <div className="absolute left-[930px] top-[150px] h-[820px] w-[640px]" style={{ perspective: 1800 }}>
+        {LAYERS.map((l, i) => (
+          <AnimatePresence key={l.k}>
+            {step >= i && (
+              <motion.div className="absolute left-[60px] h-[300px] w-[480px] rounded-[40px]" style={{ top: LY[i] - 150, background: l.top, transformStyle: 'preserve-3d', boxShadow: `0 60px 80px -40px ${l.c}99`, border: `3px solid ${l.c}55` }}
+                initial={{ opacity: 0, rotateX: 58, rotateZ: -38, y: -220, scale: 0.8 }} animate={{ opacity: focus === i || step >= 3 ? 1 : 0.55, rotateX: 58, rotateZ: -38, y: [0, -10, 0], scale: 1 }}
+                exit={{ opacity: 0, y: -200 }}
+                transition={{ opacity: { duration: 0.5 }, scale: { type: 'spring', stiffness: 90, damping: 13 }, y: { delay: 1, duration: 5 + i, repeat: Infinity, ease: 'easeInOut' } }}>
+                <LayerArt i={i} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        ))}
+        {/* Paquetes de datos */}
+        {step >= 3 && [0, 1, 2, 3].map((k) => (
+          <motion.span key={k} className="absolute left-[296px] h-4 w-4 rounded-full" style={{ background: k % 2 ? '#2B7F7C' : '#2A5DA8', boxShadow: '0 0 16px currentColor' }}
+            initial={{ top: k % 2 ? LY[2] : LY[0], opacity: 0 }} animate={{ top: k % 2 ? [LY[2], LY[0]] : [LY[0], LY[2]], opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 2.4, delay: k * 0.6, repeat: Infinity, ease: 'easeInOut' }} />
+        ))}
+        {LAYERS.map((l, i) => step >= i && (
+          <motion.div key={'lab' + i} className="absolute -right-[40px] flex items-center gap-3" style={{ top: LY[i] - 30 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
+            <span className="grid h-14 w-14 place-items-center rounded-full text-white" style={{ background: l.c }}><l.Icon size={26} /></span>
+            <div><p className="font-display text-[34px] font-extrabold leading-none text-navy">{l.tech}</p><p className="font-grotesk text-[13px] uppercase tracking-[0.2em] text-muted">{l.k}</p></div>
           </motion.div>
-        </AnimatePresence>
+        ))}
       </div>
 
-      {/* Ruta de Atención Integral + clasificación */}
-      <div className="absolute left-[1080px] top-[690px] w-[744px]">
-        <Rise delay={1.2}>
-          <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-cyan">Ruta de Atención Integral</p>
-          <div className="mt-3 flex items-center">
-            {RAI.map((r, i) => (
-              <div key={r} className="flex items-center">
-                <span className={`px-4 py-2 font-manrope text-[18px] font-semibold ${i === 2 ? 'bg-electric/40 text-frost' : 'border border-white/15 text-frost/85'}`}>{r}</span>
-                {i < RAI.length - 1 && <span className="mx-1 font-grotesk text-cyan">→</span>}
-              </div>
-            ))}
-          </div>
-        </Rise>
-        <Rise delay={1.5} className="mt-6 grid grid-cols-3 gap-6">
-          {TYPES.map((t, i) => (
-            <div key={t.t} className="border-t-2 pt-3" style={{ borderColor: ['#38D9F5', '#2878F0', '#F5A524'][i] }}>
-              <p className="font-display text-[22px] font-semibold">{t.t}</p>
-              <p className="mt-1 font-manrope text-[15px] leading-snug text-frost/75">{t.d}</p>
-            </div>
-          ))}
-        </Rise>
+      {/* Explicación de la capa activa */}
+      <div className="absolute left-[110px] top-[610px] w-[720px]">
+        <AnimatePresence mode="wait">
+          {step < 3 ? (
+            <motion.div key={focus} className="float-card px-8 py-6" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.45, ease: EASE }}>
+              <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.2em]" style={{ color: LAYERS[focus].c }}>{LAYERS[focus].k} · {LAYERS[focus].role}</p>
+              <p className="mt-1 font-display text-[40px] font-extrabold text-navy">{LAYERS[focus].tech}</p>
+              <ul className="mt-3 space-y-2">{LAYERS[focus].pts.map((p) => <li key={p} className="flex gap-3 text-[19px] leading-snug text-ink"><span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: LAYERS[focus].c }} />{p}</li>)}</ul>
+            </motion.div>
+          ) : (
+            <motion.div key="flow" className="float-card px-8 py-6" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
+              <p className="eyebrow">Los datos viajan entre capas</p>
+              <p className="mt-3 font-display text-[26px] font-extrabold leading-snug text-navy">React <span className="text-teal">⇄</span> Python (API REST) <span className="text-teal">⇄</span> MySQL</p>
+              <p className="mt-2 text-[18px] leading-snug text-ink">Cada vista consulta y registra información a través de la API; la base de datos es el repositorio único que elimina la dispersión documental.</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )

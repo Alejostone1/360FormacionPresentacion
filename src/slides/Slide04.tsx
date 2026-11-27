@@ -1,101 +1,83 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { BarChart3, Database, GitBranch, ListChecks, Route } from 'lucide-react'
-import { useState } from 'react'
 import { CountUp } from '../components/animations/CountUp'
-import { DrawLine, EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader, SourceNote } from '../components/ui/SlideHeader'
+import { MaskText, Rise } from '../components/animations/Reveal'
+import { SlideHeader, SourceNote, type SlideProps } from '../components/ui/SlideHeader'
 
 const STATS = [
-  {
-    value: 13429, label: 'casos registrados en el SIUCE', period: '2020 – junio de 2025',
-    detail: 'Asociados a acoso escolar, ciberacoso y agresión escolar en el país.',
-    source: 'Ministerio de Educación Nacional (2025)',
-  },
-  {
-    value: 9695, label: 'situaciones de violencia escolar', period: 'Año 2023',
-    detail: '6.185 de tipo II y 3.510 de tipo III.', split: [6185, 3510],
-    source: 'Procuraduría General de la Nación (2024)',
-  },
-  {
-    value: 13864, label: 'alertas por violencia y abuso en colegios de Bogotá', period: 'Primer semestre de 2024',
-    detail: 'Un promedio de 77 casos diarios.',
-    source: 'Secretaría de Educación del Distrito (2024)',
-  },
+  { v: 13429, label: 'casos registrados en el SIUCE', period: '2020 – junio de 2025', src: 'Ministerio de Educación Nacional (2025)', bg: 'radial-gradient(circle at 30% 25%, #4F86CF, #2A5DA8 70%)', x: 1130, y: 360 },
+  { v: 9695, label: 'situaciones de violencia escolar', period: 'Año 2023', src: 'Procuraduría General de la Nación (2024)', bg: 'radial-gradient(circle at 30% 25%, #4FA3A0, #2B7F7C 70%)', x: 1650, y: 300, split: true },
+  { v: 13864, label: 'alertas por violencia y abuso en colegios de Bogotá', period: 'Primer semestre de 2024', src: 'Secretaría de Educación del Distrito (2024)', bg: 'radial-gradient(circle at 30% 25%, #7CC0A2, #5DA687 70%)', x: 1400, y: 730 },
 ]
-const MAX = 13864
-
-const BENEFITS = [
-  { Icon: Database, t: 'Centralización de la información' },
-  { Icon: GitBranch, t: 'Mayor trazabilidad' },
-  { Icon: Route, t: 'Atención institucional más organizada' },
-  { Icon: ListChecks, t: 'Apoyo a la aplicación de protocolos' },
-  { Icon: BarChart3, t: 'Mejor toma de decisiones' },
+const BEN = [
+  { t: 'Centralización de la información', Icon: Database },
+  { t: 'Mayor trazabilidad', Icon: GitBranch },
+  { t: 'Atención institucional más organizada', Icon: Route },
+  { t: 'Apoyo a la aplicación de protocolos', Icon: ListChecks },
+  { t: 'Mejor toma de decisiones', Icon: BarChart3 },
 ]
+const r = (v: number) => Math.sqrt(v / 13864) * 210
 
-/** 04 · Justificación de la investigación */
-export default function Slide04() {
-  const [sel, setSel] = useState(0)
+/** 04 · Justificación: magnitud del fenómeno en burbujas proporcionales y beneficios esperados. */
+export default function Slide04({ step }: SlideProps) {
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={4} />
-      <div className="absolute left-[96px] top-[150px] w-[1100px]">
-        <MaskText text="¿Por qué desarrollar el sistema?" className="font-display text-[60px] font-semibold tracking-[-0.02em]" />
-        <Rise delay={0.5}>
-          <p className="mt-4 max-w-[1000px] font-manrope text-[22px] leading-relaxed text-frost/75">
-            La baja eficiencia en la gestión de los casos se traduce en un aumento de riesgos para el bienestar, la convivencia y la
-            protección integral de los estudiantes. Las cifras documentadas dimensionan el fenómeno:
-          </p>
+      <div className="absolute left-[110px] top-[120px] w-[760px]">
+        <SlideHeader id={4} label="Justificación" />
+        <MaskText text="Una respuesta oportuna necesita información confiable" stagger={0.06} delay={0.3} highlight={[4, 5]}
+          className="title-xl mt-8 text-[72px] leading-[1.03]" />
+        <Rise delay={0.9} className="mt-8">
+          <p className="text-[24px] leading-[1.5] text-ink">La baja eficiencia en la gestión de los casos aumenta los riesgos para el bienestar, la convivencia y la protección integral de los estudiantes. Las cifras citadas en el documento dimensionan el fenómeno.</p>
         </Rise>
       </div>
 
-      <div className="absolute left-[96px] top-[400px] grid w-[1728px] grid-cols-3 gap-14">
-        {STATS.map((s, i) => (
-          <motion.button key={s.label} type="button" onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)}
-            className="group relative text-left"
-            initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 + i * 0.2, duration: 0.9, ease: EASE }}>
-            <p className="font-grotesk text-[14px] uppercase tracking-[0.25em] text-cyan">{s.period}</p>
-            <p className={`mt-2 font-display text-[132px] font-semibold leading-none tracking-[-0.04em] transition ${sel === i ? 'text-frost' : 'text-frost/55'}`}>
-              <CountUp to={s.value} delay={1 + i * 0.2} duration={2.4} />
-            </p>
-            <p className="mt-3 font-manrope text-[24px] font-medium leading-snug text-frost/90">{s.label}</p>
-
-            {/* Barra comparativa */}
-            <div className="mt-6 h-[10px] w-full overflow-hidden rounded-full bg-white/5">
-              {s.split ? (
-                <div className="flex h-full" style={{ width: `${(s.value / MAX) * 100}%` }}>
-                  <motion.div className="h-full bg-electric" initial={{ width: 0 }} animate={{ width: `${(s.split[0] / s.value) * 100}%` }} transition={{ delay: 1.6, duration: 1.4, ease: EASE }} />
-                  <motion.div className="h-full bg-alert" initial={{ width: 0 }} animate={{ width: `${(s.split[1] / s.value) * 100}%` }} transition={{ delay: 2.6, duration: 1, ease: EASE }} />
+      {STATS.map((s, i) => {
+        const R = r(s.v)
+        return (
+          <AnimatePresence key={s.label}>
+            {step >= i && (
+              <motion.div className="absolute" style={{ left: s.x - R, top: s.y - R, width: R * 2, height: R * 2 }}
+                initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1, y: [0, -10, 0] }} exit={{ scale: 0, opacity: 0 }}
+                transition={{ scale: { type: 'spring', stiffness: 80, damping: 12 }, opacity: { duration: 0.4 }, y: { delay: 1.5, duration: 6 + i, repeat: Infinity, ease: 'easeInOut' } }}>
+                <div className="absolute inset-0 rounded-full shadow-[0_40px_80px_-30px_rgba(21,50,79,.6)]" style={{ background: s.bg }} />
+                {s.split && (
+                  <svg viewBox="0 0 100 100" className="absolute -inset-3 -rotate-90" aria-hidden>
+                    <motion.circle cx="50" cy="50" r="48" fill="none" stroke="#2A5DA8" strokeWidth="2.4" initial={{ pathLength: 0 }} animate={{ pathLength: 6185 / 9695 }} transition={{ delay: 0.8, duration: 1.6 }} />
+                    <motion.circle cx="50" cy="50" r="48" fill="none" stroke="#E27D5F" strokeWidth="2.4" initial={{ pathLength: 0 }} animate={{ pathLength: 3510 / 9695 }} style={{ rotate: (6185 / 9695) * 360, transformOrigin: '50px 50px' }} transition={{ delay: 2.2, duration: 1 }} />
+                  </svg>
+                )}
+                <div className="relative grid h-full place-items-center px-8 text-center text-white">
+                  <div>
+                    <p className="font-grotesk text-[13px] font-semibold uppercase tracking-[0.2em] text-white/80">{s.period}</p>
+                    <p className="font-display text-[64px] font-extrabold leading-none tracking-[-0.03em]"><CountUp to={s.v} delay={0.4} duration={2} /></p>
+                    <p className="mt-2 font-display text-[17px] font-semibold leading-tight">{s.label}</p>
+                  </div>
                 </div>
-              ) : (
-                <motion.div className="h-full bg-gradient-to-r from-electric to-cyan" initial={{ width: 0 }} animate={{ width: `${(s.value / MAX) * 100}%` }} transition={{ delay: 1.4 + i * 0.2, duration: 1.6, ease: EASE }} />
-              )}
-            </div>
-            <p className="mt-4 text-[18px] leading-snug text-frost/70">
-              {s.split ? (<><span className="text-electric">■</span> 6.185 tipo II · <span className="text-alert">■</span> 3.510 tipo III</>) : s.detail}
-            </p>
-            <SourceNote className="mt-3">Fuente: {s.source}</SourceNote>
-            <motion.span className="absolute -left-6 top-0 h-full w-[2px] bg-cyan" animate={{ opacity: sel === i ? 1 : 0, scaleY: sel === i ? 1 : 0.3 }} transition={{ duration: 0.4 }} />
-          </motion.button>
-        ))}
-      </div>
+                <p className="absolute -bottom-9 left-1/2 w-[340px] -translate-x-1/2 text-center font-grotesk text-[13px] text-muted">{s.split ? '6.185 tipo II · 3.510 tipo III · ' : ''}{s.src}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )
+      })}
 
-      <div className="absolute bottom-[120px] left-[96px] w-[1728px]">
-        <DrawLine delay={2.4} className="mb-8" />
-        <div className="flex items-start justify-between">
-          <Rise delay={2.5} className="w-[300px]">
-            <p className="font-grotesk text-[14px] uppercase tracking-[0.25em] text-steel">Beneficios esperados</p>
-          </Rise>
-          {BENEFITS.map(({ Icon, t }, i) => (
-            <Rise key={t} delay={2.6 + i * 0.12} className="flex w-[250px] items-start gap-4">
-              <Icon size={26} className="mt-1 shrink-0 text-cyan" strokeWidth={1.5} />
-              <span className="font-manrope text-[20px] font-medium leading-snug text-frost/90">{t}</span>
-            </Rise>
-          ))}
-        </div>
-        <SourceNote className="mt-6 italic">
-          Cifras de contexto tomadas de las fuentes citadas en el documento. No corresponden a resultados obtenidos por el proyecto.
-        </SourceNote>
-      </div>
+      <AnimatePresence>
+        {step >= 2 && (
+          <motion.div className="absolute left-[110px] top-[640px] w-[720px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <p className="eyebrow mb-5">Beneficios esperados</p>
+            <div className="flex flex-wrap gap-3">
+              {BEN.map(({ t, Icon }, i) => (
+                <motion.span key={t} className="chip flex items-center gap-3 py-2.5 pl-2.5 pr-5"
+                  initial={{ opacity: 0, y: 30, rotate: i % 2 ? 4 : -4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ delay: 0.3 + i * 0.12, type: 'spring', stiffness: 150, damping: 14 }}
+                  whileHover={{ y: -4 }}>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-mint text-teal"><Icon size={19} /></span>
+                  <span className="font-display text-[18px] font-bold text-navy">{t}</span>
+                </motion.span>
+              ))}
+            </div>
+            <SourceNote className="mt-6 italic">Cifras de contexto citadas en el documento. No son resultados del proyecto.</SourceNote>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

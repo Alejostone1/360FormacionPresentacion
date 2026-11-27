@@ -1,108 +1,93 @@
 import { motion } from 'motion/react'
-import { FileText, GraduationCap, School, Stethoscope } from 'lucide-react'
-import { DrawLine, EASE, MaskText, Rise } from '../components/animations/Reveal'
+import { Bell, FolderOpen, GraduationCap, HeartPulse, Monitor, Users } from 'lucide-react'
+import { EASE, MaskText, Rise } from '../components/animations/Reveal'
+import { CAST, Person } from '../components/illustrations/Person'
+import { School } from '../components/illustrations/School'
+import type { SlideProps } from '../components/ui/SlideHeader'
 
-const NODES = [
-  { label: 'Instituciones', Icon: School, x: 330, y: 90 },
-  { label: 'Estudiantes', Icon: GraduationCap, x: 610, y: 340 },
-  { label: 'Profesionales', Icon: Stethoscope, x: 330, y: 610 },
-  { label: 'Expedientes digitales', Icon: FileText, x: 60, y: 340 },
+const CX = 1370, CY = 520, R = 360
+const CHIPS = [
+  { t: 'Estudiantes', Icon: GraduationCap, a: -90, c: '#2A5DA8' },
+  { t: 'Docentes', Icon: Users, a: -30, c: '#15324F' },
+  { t: 'Bienestar', Icon: HeartPulse, a: 30, c: '#5DA687' },
+  { t: 'Expediente', Icon: FolderOpen, a: 90, c: '#2A5DA8' },
+  { t: 'Comunicación', Icon: Bell, a: 150, c: '#2B7F7C' },
+  { t: 'Tecnología', Icon: Monitor, a: 210, c: '#5DA687' },
 ]
-const C = { x: 335, y: 345 }
 
-/** 01 · Portada cinematográfica */
-export default function Slide01() {
+/** 01 · Portada: el colegio como centro de una red de actores. */
+export default function Slide01(_: SlideProps) {
   return (
-    <div className="relative h-full w-full grid-bg">
-      <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(900px 700px at 75% 50%, rgba(40,120,240,.22), transparent 65%)' }} />
-
-      <Rise delay={0.2} className="absolute left-[120px] top-[96px] flex items-center gap-4">
-        <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_18px_#38D9F5]" />
-        <span className="eyebrow">Universidad Católica de Pereira · Anteproyecto de investigación</span>
-      </Rise>
-
-      <div className="absolute left-[120px] top-[200px] w-[1060px]">
-        <MaskText as="h1" delay={0.5} stagger={0.07}
-          text="Desarrollo de un sistema de información web" highlight={[6]}
-          className="font-display text-[92px] font-semibold leading-[1.02] tracking-[-0.03em] text-frost" />
-        <MaskText as="p" delay={1.25} stagger={0.03}
-          text="para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas"
-          className="mt-8 max-w-[960px] font-display text-[40px] font-light leading-[1.22] tracking-[-0.01em] text-frost/90" />
-      </div>
-
-      <div className="absolute bottom-[150px] left-[120px] w-[1000px]">
-        <DrawLine delay={2.1} className="mb-8 w-[520px]" />
-        <Rise delay={2.3} className="flex items-end gap-16">
-          <div>
-            <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel">Autores</p>
-            <p className="mt-2 font-manrope text-[26px] font-medium text-frost">Sebastián Patiño · Kevin Quiroga · Sophia Vanegas</p>
-          </div>
-          <div>
-            <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel">Lugar y fecha</p>
-            <p className="mt-2 font-manrope text-[26px] font-medium text-frost">Pereira, octubre de 2026</p>
-          </div>
+    <div className="relative h-full w-full">
+      {/* Texto */}
+      <div className="absolute left-[120px] top-[150px] w-[860px]">
+        <Rise delay={0.2} className="flex items-center gap-4">
+          <motion.span className="h-[2px] w-16 origin-left bg-teal" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.3, duration: 0.8 }} />
+          <span className="eyebrow">Universidad Católica de Pereira</span>
+        </Rise>
+        <h1 className="mt-8">
+          <MaskText as="span" text="CONVIVENCIA" delay={0.4} stagger={0.05} className="title-xl block text-[128px]" />
+          <span className="relative mt-2 flex items-center gap-8">
+            <motion.span className="title-xl grad-text text-[230px] leading-[0.85]"
+              initial={{ opacity: 0, scale: 0.6, rotate: -8, filter: 'blur(14px)' }} animate={{ opacity: 1, scale: 1, rotate: 0, filter: 'blur(0px)' }}
+              transition={{ delay: 0.9, duration: 1.3, ease: EASE }}>360</motion.span>
+            <motion.span className="mt-10 h-[3px] w-[330px] origin-left rounded-full bg-gradient-to-r from-sage to-transparent" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.5, duration: 1.4, ease: EASE }} />
+          </span>
+        </h1>
+        <Rise delay={1.6} className="mt-10 max-w-[760px]">
+          <p className="font-sans text-[30px] leading-[1.42] text-ink">
+            Desarrollo de un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas.
+          </p>
+        </Rise>
+        <Rise delay={2} className="mt-10">
+          <p className="flex gap-10 font-display text-[26px] font-bold text-navy"><span>Sebastián Patiño</span><span>Kevin Quiroga</span><span>Sophia Vanegas</span></p>
+          <p className="mt-2 text-[20px] text-muted">Ingeniería en Sistemas y Telecomunicaciones · Pereira, octubre de 2026</p>
         </Rise>
       </div>
 
-      {/* Red inteligente de información */}
-      <motion.div className="absolute right-[80px] top-[190px] h-[700px] w-[700px]"
-        initial={{ opacity: 0, scale: 0.85, rotate: -6 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 1.8, delay: 0.4, ease: EASE }}>
-        <svg viewBox="0 0 700 700" className="absolute inset-0 h-full w-full" aria-hidden>
-          <defs>
-            <radialGradient id="core" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#38D9F5" stopOpacity=".9" />
-              <stop offset="60%" stopColor="#2878F0" stopOpacity=".35" />
-              <stop offset="100%" stopColor="#2878F0" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="ln" x1="0" x2="1">
-              <stop offset="0" stopColor="#38D9F5" stopOpacity=".1" />
-              <stop offset=".5" stopColor="#38D9F5" stopOpacity=".9" />
-              <stop offset="1" stopColor="#38D9F5" stopOpacity=".1" />
-            </linearGradient>
-          </defs>
-          {[300, 230, 160].map((r, i) => (
-            <motion.circle key={r} cx={C.x} cy={C.y} r={r} fill="none" stroke="#8FA3B8" strokeOpacity={0.14 + i * 0.05}
-              strokeDasharray={i === 1 ? '2 10' : undefined} className={i === 1 ? 'spin-slow' : undefined}
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2, delay: 0.6 + i * 0.2, ease: EASE }} />
-          ))}
-          {NODES.map((n, i) => (
-            <g key={n.label}>
-              <motion.line x1={C.x} y1={C.y} x2={n.x + 30} y2={n.y + 30} stroke="url(#ln)" strokeWidth={1.5}
-                initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 1.2, delay: 1.4 + i * 0.15, ease: EASE }} />
-              <line x1={C.x} y1={C.y} x2={n.x + 30} y2={n.y + 30} stroke="#38D9F5" strokeWidth={2} className="flow-dash" opacity={0.55} />
-            </g>
-          ))}
-          {NODES.map((n, i) => {
-            const m = NODES[(i + 1) % NODES.length]
-            return <motion.line key={'r' + i} x1={n.x + 30} y1={n.y + 30} x2={m.x + 30} y2={m.y + 30} stroke="#2878F0" strokeOpacity={0.35} strokeWidth={1}
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 2 + i * 0.1 }} />
-          })}
-          <circle cx={C.x} cy={C.y} r={120} fill="url(#core)" />
-          <circle cx={C.x} cy={C.y} r={46} fill="#38D9F5" opacity={0.25} className="pulse-ring" />
-        </svg>
+      {/* Órbita 360° */}
+      <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        <circle cx={CX} cy={CY} r={R + 50} fill="none" stroke="#15324F" strokeOpacity=".05" strokeWidth="60" />
+        <motion.circle cx={CX} cy={CY} r={R} fill="none" stroke="#2B7F7C" strokeOpacity=".35" strokeWidth="2.5" strokeDasharray="2 12"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 2.4, ease: EASE }} />
+        <motion.circle cx={CX} cy={CY} r={R - 110} fill="none" stroke="#2A5DA8" strokeOpacity=".12" strokeWidth="2"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9, duration: 2 }} />
+        <g className="spin-slow">
+          <circle cx={CX} cy={CY} r={R + 8} fill="none" />
+          <motion.path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX - R * 0.5} ${CY - R * 0.866}`} stroke="#2B7F7C" strokeWidth="6" strokeLinecap="round" fill="none"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.6, duration: 1.4 }} />
+          <motion.path d={`M ${CX + R} ${CY} A ${R} ${R} 0 0 1 ${CX + R * 0.5} ${CY + R * 0.866}`} stroke="#2A5DA8" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".7"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.9, duration: 1.4 }} />
+          <circle cx={CX} cy={CY - R} r="8" fill="#5DA687" /><circle cx={CX - R} cy={CY + 40} r="6" fill="#2A5DA8" />
+        </g>
+      </svg>
 
-        <motion.div className="absolute grid h-[116px] w-[116px] place-items-center rounded-full border border-cyan/60 bg-night/80 text-center"
-          style={{ left: C.x - 58, top: C.y - 58, boxShadow: '0 0 60px rgba(56,217,245,.45)' }}
-          initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.2, type: 'spring', stiffness: 120, damping: 14 }}>
-          <span className="font-grotesk text-[12px] uppercase leading-tight tracking-[0.18em] text-cyan">Sistema<br />web</span>
-        </motion.div>
+      <div className="absolute" style={{ left: CX - 270, top: CY - 210 }}><School width={540} delay={0.5} /></div>
 
-        {NODES.map(({ label, Icon, x, y }, i) => (
-          <motion.div key={label} className="drift absolute flex flex-col items-center" style={{ left: x - 30, top: y - 6, width: 120, animationDelay: `${i * 0.8}s` }}
-            initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6 + i * 0.18, duration: 0.8, ease: EASE }}>
-            <span className="grid h-[60px] w-[60px] place-items-center rounded-full border border-frost/25 bg-tech/70 text-frost backdrop-blur">
-              <Icon size={24} strokeWidth={1.5} />
-            </span>
-            <span className="mt-3 whitespace-nowrap font-grotesk text-[14px] uppercase tracking-[0.18em] text-frost/85">{label}</span>
-          </motion.div>
-        ))}
+      {/* Personajes llegando al colegio */}
+      <motion.div className="walk absolute" style={{ top: CY + 62 }} initial={{ left: CX - 560 }} animate={{ left: CX - 175 }} transition={{ delay: 1.2, duration: 4.2, ease: 'easeOut' }}>
+        <div className="flex items-end gap-1">
+          <Person look={CAST.estudianteA} pose="walk" height={118} />
+          <Person look={CAST.estudianteB} pose="walk" height={124} />
+        </div>
+      </motion.div>
+      <motion.div className="absolute" style={{ left: CX + 95, top: CY + 46 }} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.4, duration: 0.9 }}>
+        <Person look={CAST.docente} pose="wave" height={140} flip />
       </motion.div>
 
-      <Rise delay={2.8} className="absolute bottom-[150px] right-[120px] text-right">
-        <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-steel/80">Educational Intelligence</p>
-        <p className="font-grotesk text-[13px] uppercase tracking-[0.3em] text-cyan/80">Digital Experience</p>
-      </Rise>
+      {CHIPS.map(({ t, Icon, a, c }, i) => {
+        const rad = (a * Math.PI) / 180
+        const x = CX + Math.cos(rad) * R, y = CY + Math.sin(rad) * R
+        return (
+          <motion.div key={t} className="chip absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 py-2.5 pl-2.5 pr-6" style={{ left: x, top: y }}
+            initial={{ opacity: 0, scale: 0.4, y: 20 }} animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
+            transition={{ opacity: { delay: 1.8 + i * 0.15 }, scale: { delay: 1.8 + i * 0.15, type: 'spring', stiffness: 160, damping: 13 }, y: { delay: 3 + i * 0.3, duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
+            whileHover={{ scale: 1.08 }}>
+            <span className="grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: c }}><Icon size={20} /></span>
+            <span className="font-display text-[19px] font-bold text-navy">{t}</span>
+          </motion.div>
+        )
+      })}
     </div>
   )
 }

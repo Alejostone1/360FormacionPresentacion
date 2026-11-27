@@ -1,77 +1,74 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
-import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader } from '../components/ui/SlideHeader'
+import { ClipboardList, Code2, FileText, FlaskConical, PenTool } from 'lucide-react'
+import { EASE, MaskText } from '../components/animations/Reveal'
+import { CAST, Person } from '../components/illustrations/Person'
+import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
 
-const STEPS = [
-  { verb: 'Definir', short: 'Requerimientos', full: 'Definir los requerimientos funcionales y no funcionales del sistema de información web, mediante el levantamiento de información con los actores institucionales.' },
-  { verb: 'Diseñar', short: 'Arquitectura', full: 'Diseñar la arquitectura del sistema, sus componentes y las interfaces de usuario, definiendo el modelo de base de datos y los flujos de interacción entre los distintos roles institucionales.' },
-  { verb: 'Codificar', short: 'Módulos', full: 'Codificar los módulos del sistema con base en los requerimientos definidos, incluyendo la gestión de casos, la aplicación de los protocolos institucionales y la generación de reportes e indicadores.' },
-  { verb: 'Realizar', short: 'Testing', full: 'Realizar un proceso de testing que incluya pruebas de sistema y de aceptación, verificando el funcionamiento de cada módulo y la información registrada.' },
-  { verb: 'Documentar', short: 'Manuales', full: 'Documentar el sistema desarrollado mediante manuales técnicos y de usuarios dirigidos a los actores institucionales encargados de la gestión de los casos.' },
+const OBJ = [
+  { verb: 'Definir', Icon: ClipboardList, m: 'Mes 1', c: '#2A5DA8', t: 'los requerimientos funcionales y no funcionales del sistema de información web, mediante el levantamiento de información con los actores institucionales.' },
+  { verb: 'Diseñar', Icon: PenTool, m: 'Mes 2', c: '#2B7F7C', t: 'la arquitectura del sistema, sus componentes y las interfaces de usuario, definiendo el modelo de base de datos y los flujos de interacción entre los distintos roles institucionales.' },
+  { verb: 'Codificar', Icon: Code2, m: 'Meses 3–4', c: '#5DA687', t: 'los módulos del sistema con base en los requerimientos definidos, incluyendo la gestión de casos, la aplicación de los protocolos institucionales y la generación de reportes e indicadores.' },
+  { verb: 'Realizar', Icon: FlaskConical, m: 'Mes 5', c: '#E9A23B', t: 'un proceso de testing que incluya pruebas de sistema y de aceptación, verificando el funcionamiento de cada módulo y la información registrada.' },
+  { verb: 'Documentar', Icon: FileText, m: 'Mes 6', c: '#E27D5F', t: 'el sistema desarrollado mediante manuales técnicos y de usuarios dirigidos a los actores institucionales encargados de la gestión de los casos.' },
 ]
+const PATH = 'M 120 900 C 420 760, 520 980, 820 860 S 1250 700, 1500 820 S 1760 880, 1840 760'
+const PTS = [{ x: 250, y: 838 }, { x: 590, y: 905 }, { x: 960, y: 812 }, { x: 1360, y: 770 }, { x: 1700, y: 830 }]
 
-const X0 = 180, X1 = 1740
-const sx = (i: number) => X0 + (i * (X1 - X0)) / (STEPS.length - 1)
-const LY = 690
-
-/** 05 · Objetivos */
-export default function Slide05() {
-  const [sel, setSel] = useState(0)
+/** 05 · Objetivos: el general como protagonista; los específicos como un camino de desarrollo. */
+export default function Slide05({ step, setStep }: SlideProps) {
+  const cur = Math.max(0, step - 1)
+  const walker = step === 0 ? { x: 60, y: 880 } : PTS[cur]
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={5} />
-      <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(1000px 500px at 50% 30%, rgba(40,120,240,.16), transparent 70%)' }} />
+      <div className="absolute left-[110px] top-[110px]"><SlideHeader id={5} label="Objetivos" /></div>
 
-      <div className="absolute left-[96px] top-[150px] w-[1728px]">
-        <Rise delay={0.2}><p className="eyebrow">Objetivo general</p></Rise>
-        <h2 className="mt-6 font-display text-[64px] font-semibold leading-[1.08] tracking-[-0.025em]">
-          <motion.span className="relative inline-block text-cyan"
-            initial={{ opacity: 0, letterSpacing: '0.2em', filter: 'blur(12px)' }} animate={{ opacity: 1, letterSpacing: '-0.025em', filter: 'blur(0px)' }}
-            transition={{ duration: 1.3, ease: EASE, delay: 0.3 }}>
-            Desarrollar
-            <motion.span className="absolute -bottom-2 left-0 h-[4px] w-full origin-left bg-cyan" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.2, duration: 0.9, ease: EASE }} />
+      {/* Objetivo general */}
+      <motion.div className="absolute left-[110px] top-[180px] w-[1700px]" animate={{ scale: step === 0 ? 1 : 0.78, y: step === 0 ? 60 : -30 }} transition={{ duration: 1, ease: EASE }} style={{ transformOrigin: 'left top' }}>
+        <p className="eyebrow mb-4">Objetivo general</p>
+        <h2 className="title-xl text-[74px] leading-[1.06]">
+          <motion.span className="relative inline-block" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.9, ease: EASE }}>
+            <span className="relative z-10 grad-text">Desarrollar</span>
+            <motion.span className="absolute -bottom-1 left-0 -z-0 h-5 w-full origin-left rounded-full bg-mint" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.1, duration: 0.8, ease: EASE }} />
           </motion.span>{' '}
-          <MaskText as="span" delay={0.9} stagger={0.035} className="text-frost"
+          <MaskText as="span" delay={0.8} stagger={0.03}
             text="un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas." />
         </h2>
-      </div>
+      </motion.div>
 
-      <Rise delay={1.8} className="absolute left-[96px] top-[560px]"><p className="eyebrow !text-steel">Objetivos específicos · ciclo de desarrollo de software</p></Rise>
-
+      {/* Camino de los objetivos específicos */}
       <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-        <line x1={X0} y1={LY} x2={X1} y2={LY} stroke="#8FA3B8" strokeOpacity=".2" strokeWidth="2" />
-        <motion.line x1={X0} y1={LY} x2={X1} y2={LY} stroke="#38D9F5" strokeWidth="2"
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2, duration: 1.8, ease: EASE }} />
-        <motion.circle r="6" cy={LY} fill="#38D9F5" initial={{ cx: X0 }} animate={{ cx: sx(sel) }} transition={{ type: 'spring', stiffness: 120, damping: 18 }} />
+        <path d={PATH} fill="none" stroke="#E7DDCD" strokeWidth="44" strokeLinecap="round" />
+        <motion.path d={PATH} fill="none" stroke="#FFFFFF" strokeWidth="4" strokeDasharray="18 20" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 2.4, ease: EASE }} />
       </svg>
-
-      {STEPS.map((s, i) => {
-        const on = sel === i
+      {OBJ.map(({ Icon, verb, c, m }, i) => {
+        const on = step >= i + 1, act = step === i + 1
         return (
-          <motion.button key={s.verb} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)}
-            className="absolute flex w-[300px] -translate-x-1/2 flex-col items-center text-center"
-            style={{ left: sx(i), top: LY - 100 }}
-            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.1 + i * 0.22, duration: 0.8, ease: EASE }}>
-            <span className={`font-grotesk text-[15px] tabular transition ${on ? 'text-cyan' : 'text-steel/70'}`}>0{i + 1}</span>
-            <span className={`mt-1 font-grotesk text-[13px] uppercase tracking-[0.25em] transition ${on ? 'text-frost' : 'text-steel/70'}`}>{s.short}</span>
-            <span className={`mt-[34px] grid h-[44px] w-[44px] place-items-center rounded-full border-2 transition ${on ? 'border-cyan bg-cyan/20 shadow-[0_0_30px_rgba(56,217,245,.6)]' : 'border-steel/50 bg-night'}`}>
-              <span className={`h-2.5 w-2.5 rounded-full ${on ? 'bg-cyan' : 'bg-steel/60'}`} />
-            </span>
-            <span className={`mt-6 font-display text-[40px] font-semibold tracking-[-0.02em] transition ${on ? 'text-frost' : 'text-frost/45'}`}>{s.verb}</span>
+          <motion.button key={verb} type="button" onClick={() => setStep(i + 1)} aria-label={`Objetivo específico: ${verb}`}
+            className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={{ left: PTS[i].x, top: PTS[i].y - 26 }}
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 + i * 0.15 }}>
+            <motion.span className="grid h-[74px] w-[74px] place-items-center rounded-full text-white" style={{ background: on ? c : '#C9D2DC' }}
+              animate={{ scale: act ? 1.18 : 1, boxShadow: act ? `0 0 0 10px ${c}33` : '0 0 0 0px transparent' }} transition={{ type: 'spring', stiffness: 200, damping: 14 }}>
+              <Icon size={32} />
+            </motion.span>
+            <span className={`mt-2 font-display text-[24px] font-extrabold ${on ? 'text-navy' : 'text-muted/60'}`}>{verb}</span>
+            <span className="font-grotesk text-[13px] text-muted">{m}</span>
           </motion.button>
         )
       })}
 
-      <div className="absolute left-1/2 top-[870px] w-[1200px] -translate-x-1/2 text-center">
-        <AnimatePresence mode="wait">
-          <motion.p key={sel} className="font-manrope text-[25px] leading-[1.5] text-frost/85"
-            initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
-            transition={{ duration: 0.4 }}>
-            <span className="text-cyan">{STEPS[sel].verb}</span>{STEPS[sel].full.slice(STEPS[sel].verb.length)}
-          </motion.p>
-        </AnimatePresence>
-      </div>
+      <motion.div className="walk absolute z-10" animate={{ left: walker.x - 110, top: walker.y - 110 }} transition={{ duration: 1.4, ease: 'easeInOut' }} initial={false}>
+        <Person look={CAST.estudianteB} pose="walk" height={120} />
+      </motion.div>
+
+      <AnimatePresence mode="wait">
+        {step >= 1 && (
+          <motion.div key={cur} className="float-card absolute flex w-[880px] items-start gap-6 px-9 py-7" style={{ left: Math.min(Math.max(PTS[cur].x - 440, 110), 930), top: 430 }}
+            initial={{ opacity: 0, y: 30, scale: 0.92, rotate: -1.5 }} animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }} exit={{ opacity: 0, y: -20, scale: 0.95 }} transition={{ duration: 0.55, ease: EASE }}>
+            <span className="font-display text-[64px] font-extrabold leading-none" style={{ color: OBJ[cur].c }}>{cur + 1}</span>
+            <p className="pt-1 text-[25px] leading-[1.45] text-ink"><b className="font-display font-extrabold" style={{ color: OBJ[cur].c }}>{OBJ[cur].verb}</b> {OBJ[cur].t}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

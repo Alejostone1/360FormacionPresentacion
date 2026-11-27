@@ -1,104 +1,80 @@
-import { motion } from 'motion/react'
-import { useState } from 'react'
-import { DrawLine, EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader, SourceNote } from '../components/ui/SlideHeader'
+import { AnimatePresence, motion } from 'motion/react'
+import { Ban, Brain, Hand, HeartCrack, Home, MessageSquareWarning, Pill, UserMinus } from 'lucide-react'
+import { CountUp } from '../components/animations/CountUp'
+import { EASE, MaskText, Rise } from '../components/animations/Reveal'
+import { CAST, Person } from '../components/illustrations/Person'
+import { SlideHeader, SourceNote, type SlideProps } from '../components/ui/SlideHeader'
 
 const SITUATIONS = [
-  'Acoso escolar (bullying)',
-  'Ciberacoso',
-  'Violencia física y psicológica',
-  'Maltrato intrafamiliar',
-  'Consumo de sustancias psicoactivas (SPA)',
-  'Afectaciones a la salud mental',
-  'Intentos de deserción escolar',
-  'Problemas de convivencia',
+  { t: 'Acoso escolar (bullying)', Icon: Ban, c: '#F7DFD2', x: 1060, y: 250 },
+  { t: 'Ciberacoso', Icon: MessageSquareWarning, c: '#DDD6F1', x: 1330, y: 190 },
+  { t: 'Violencia física y psicológica', Icon: Hand, c: '#F8EACB', x: 1640, y: 270 },
+  { t: 'Maltrato intrafamiliar', Icon: Home, c: '#DEE8F5', x: 1040, y: 450 },
+  { t: 'Consumo de sustancias psicoactivas', Icon: Pill, c: '#D8EDE3', x: 1720, y: 470 },
+  { t: 'Afectaciones a la salud mental', Icon: Brain, c: '#DDD6F1', x: 1060, y: 660 },
+  { t: 'Intentos de deserción escolar', Icon: UserMinus, c: '#F7DFD2', x: 1690, y: 670 },
+  { t: 'Problemas de convivencia', Icon: HeartCrack, c: '#F8EACB', x: 1350, y: 330 },
 ]
 
-const CX = 430, CY = 430, R = 330
-
-/** 02 · Descripción del problema */
-export default function Slide02() {
-  const [hover, setHover] = useState<number | null>(null)
+/** 02 · Descripción del problema: el entorno escolar y las situaciones que requieren intervención. */
+export default function Slide02({ step }: SlideProps) {
   return (
     <div className="relative h-full w-full">
-      <SlideHeader id={2} />
-
-      <div className="absolute left-[96px] top-[170px] w-[760px]">
-        <p className="eyebrow mb-6">Descripción del problema</p>
-        <MaskText text="La escuela también protege." className="font-display text-[78px] font-semibold leading-[1.02] tracking-[-0.03em]" />
-        <Rise delay={0.7} className="mt-8">
-          <p className="font-manrope text-[26px] leading-[1.5] text-frost/85">
-            Las instituciones educativas promueven ambientes seguros para el desarrollo físico, psicológico y social de niños,
-            niñas y adolescentes, y deben <span className="text-cyan">responder oportunamente</span> a diversas situaciones que
-            requieren intervención institucional.
+      <div className="absolute left-[110px] top-[120px] w-[760px]">
+        <SlideHeader id={2} label="Descripción del problema" />
+        <MaskText text="Situaciones que exigen respuesta institucional" stagger={0.06} delay={0.3}
+          className="title-xl mt-8 text-[76px] leading-[1.02]" highlight={[4]} />
+        <Rise delay={0.9} className="mt-8">
+          <p className="text-[25px] leading-[1.5] text-ink">
+            Las instituciones educativas forman integralmente y promueven <b className="text-navy">ambientes seguros</b> para el desarrollo físico,
+            psicológico y social de niños, niñas y adolescentes. Por eso deben responder oportunamente a situaciones que requieren intervención institucional.
           </p>
         </Rise>
-        <DrawLine delay={1.1} className="my-9 w-[560px]" />
-        <Rise delay={1.3} className="grid grid-cols-2 gap-10">
-          <div>
-            <p className="font-grotesk text-[14px] uppercase tracking-[0.25em] text-steel">Ley 1620 de 2013</p>
-            <p className="mt-3 text-[19px] leading-[1.5] text-frost/80">Crea el Sistema Nacional de Convivencia Escolar y establece mecanismos para la identificación, atención y seguimiento de las situaciones que afectan la convivencia.</p>
-          </div>
-          <div>
-            <p className="font-grotesk text-[14px] uppercase tracking-[0.25em] text-steel">SIUCE · MEN</p>
-            <p className="mt-3 text-[19px] leading-[1.5] text-frost/80">Sistema de Información Unificado de Convivencia Escolar, destinado a la identificación, registro y seguimiento de los casos.</p>
-          </div>
-        </Rise>
-        <Rise delay={1.6} className="mt-10 border-l-2 border-alert/70 pl-6">
-          <SourceNote>
-            Pereira, 24 de febrero de 2024: un hecho de violencia escolar en la I. E. Alfredo García evidenció la urgencia de fortalecer
-            los mecanismos de identificación, atención y seguimiento oportuno (El Tiempo, 2024).
-          </SourceNote>
-        </Rise>
+        <AnimatePresence>
+          {step >= 2 && (
+            <motion.div className="mt-10" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }}>
+              <div className="flex items-end gap-6">
+                <p className="title-xl grad-text text-[118px] leading-none"><CountUp to={13429} duration={2.2} /></p>
+                <p className="pb-3 text-[20px] leading-snug text-ink">casos registrados en el SIUCE<br /><span className="text-muted">entre 2020 y junio de 2025</span></p>
+              </div>
+              <SourceNote className="mt-2">Acoso escolar, ciberacoso y agresión escolar en el país · Ministerio de Educación Nacional (2025)</SourceNote>
+              <div className="mt-6 rounded-[24px] bg-peach/70 px-6 py-4">
+                <p className="text-[17px] leading-snug text-ink">
+                  <b className="text-coral">Pereira, 24 de febrero de 2024.</b> Un hecho de violencia escolar en la I. E. Alfredo García evidenció la urgencia de
+                  fortalecer la identificación, atención y seguimiento oportuno de estas situaciones (El Tiempo, 2024).
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Ecosistema de situaciones que requieren intervención */}
-      <motion.div className="absolute right-[70px] top-[130px] h-[860px] w-[860px]"
-        initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}>
-        <svg viewBox="0 0 860 860" className="absolute inset-0 h-full w-full" aria-hidden>
-          <circle cx={CX} cy={CY} r={R} fill="none" stroke="#8FA3B8" strokeOpacity=".15" />
-          <circle cx={CX} cy={CY} r={R - 110} fill="none" stroke="#2878F0" strokeOpacity=".25" strokeDasharray="3 9" className="spin-slow" />
-          <circle cx={CX} cy={CY} r={150} fill="rgba(18,58,92,.35)" stroke="#38D9F5" strokeOpacity=".35" />
-          {SITUATIONS.map((_, i) => {
-            const a = (i / SITUATIONS.length) * Math.PI * 2 - Math.PI / 2
-            const x = CX + Math.cos(a) * R, y = CY + Math.sin(a) * R
-            const on = hover === i
-            return (
-              <motion.line key={i} x1={CX + Math.cos(a) * 150} y1={CY + Math.sin(a) * 150} x2={x} y2={y}
-                stroke={on ? '#38D9F5' : '#8FA3B8'} strokeOpacity={on ? 1 : 0.3} strokeWidth={on ? 2 : 1}
-                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9 + i * 0.08, duration: 0.8 }} />
-            )
-          })}
-          {/* Edificio escolar estilizado */}
-          <g transform={`translate(${CX - 70}, ${CY - 62})`} stroke="#F4F7FB" strokeOpacity=".85" fill="none" strokeWidth="2">
-            <path d="M0 50 L70 10 L140 50" />
-            <rect x="14" y="50" width="112" height="70" />
-            <rect x="58" y="82" width="24" height="38" />
-            <rect x="26" y="64" width="18" height="16" /><rect x="96" y="64" width="18" height="16" />
-            <circle cx="70" cy="36" r="7" stroke="#38D9F5" />
-          </g>
-        </svg>
-        <p className="absolute left-1/2 top-[505px] -translate-x-1/2 whitespace-nowrap font-grotesk text-[13px] uppercase tracking-[0.25em] text-cyan">Institución educativa</p>
-
-        {SITUATIONS.map((s, i) => {
-          const a = (i / SITUATIONS.length) * Math.PI * 2 - Math.PI / 2
-          const x = CX + Math.cos(a) * R, y = CY + Math.sin(a) * R
-          const right = Math.cos(a) > 0.2, left = Math.cos(a) < -0.2
-          const on = hover === i
-          return (
-            <motion.button key={s} type="button"
-              onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
-              className="absolute flex items-center gap-3"
-              style={{ left: x, top: y, translate: `${right ? '-14px' : left ? 'calc(-100% + 14px)' : '-50%'} -50%`, flexDirection: left ? 'row-reverse' : 'row' }}
-              initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + i * 0.1, duration: 0.6, ease: EASE }}>
-              <span className={`relative grid h-7 w-7 shrink-0 place-items-center rounded-full border transition ${on ? 'border-cyan bg-cyan/30' : 'border-frost/40 bg-night'}`}>
-                <span className={`h-2 w-2 rounded-full ${on ? 'bg-cyan' : 'bg-frost/70'}`} />
-              </span>
-              <span className={`max-w-[230px] font-manrope text-[19px] font-medium leading-tight transition ${on ? 'text-cyan' : 'text-frost/90'} ${left ? 'text-right' : 'text-left'}`}>{s}</span>
-            </motion.button>
-          )
-        })}
+      {/* Escena: patio escolar */}
+      <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        <motion.path d="M860 900 Q1340 820 1880 880 L1880 1080 L860 1080 Z" fill="#E7DDCD" opacity=".55" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 0.55 }} transition={{ duration: 1.2, ease: EASE }} />
+        <motion.ellipse cx="1350" cy="470" rx="300" ry="300" fill="#FFFFFF" opacity=".5" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, duration: 1.4, ease: EASE }} style={{ transformOrigin: '1350px 470px' }} />
+        {step >= 1 && SITUATIONS.map((s, i) => (
+          <motion.path key={i} d={`M1350 560 Q ${(1350 + s.x) / 2} ${s.y + 120} ${s.x} ${s.y}`} stroke="#15324F" strokeOpacity=".14" strokeWidth="2" fill="none" className="flow-dash"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: i * 0.12, duration: 0.8 }} />
+        ))}
+      </svg>
+      <motion.div className="absolute left-[1130px] top-[530px] flex items-end gap-4" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1, ease: EASE }}>
+        <Person look={CAST.estudianteC} height={200} talking />
+        <Person look={CAST.estudianteA} height={190} flip />
+        <Person look={CAST.docente} height={250} pose="talk" talking flip />
+        <Person look={{ ...CAST.estudianteD, mood: 'concern' }} height={185} />
       </motion.div>
+
+      {step >= 1 && SITUATIONS.map(({ t, Icon, c, x, y }, i) => (
+        <motion.div key={t} className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full py-3 pl-3 pr-6 shadow-[0_18px_40px_-20px_rgba(21,50,79,.45)]"
+          style={{ left: x, top: y, background: c }}
+          initial={{ opacity: 0, scale: 0.3, y: 60 }} animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+          transition={{ opacity: { delay: i * 0.12 }, scale: { delay: i * 0.12, type: 'spring', stiffness: 170, damping: 12 }, y: { delay: 1 + i * 0.2, duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
+          whileHover={{ scale: 1.1 }}>
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-white/80 text-navy"><Icon size={21} /></span>
+          <span className="max-w-[260px] font-display text-[19px] font-bold leading-tight text-navy">{t}</span>
+        </motion.div>
+      ))}
     </div>
   )
 }
