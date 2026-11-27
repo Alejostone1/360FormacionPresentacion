@@ -8,7 +8,7 @@ import type { SimState } from './state'
 const STATUS = ['Registrado', 'Actuación asignada', 'En intervención', 'En seguimiento', 'Escalado', 'Cerrado']
 const KIND = {
   info: { Icon: Info, c: '#2A5DA8', bg: '#DEE8F5' },
-  act: { Icon: FileText, c: '#2B7F7C', bg: '#D8EDE3' },
+  act: { Icon: FileText, c: '#22706D', bg: '#D8EDE3' },
   alert: { Icon: AlertTriangle, c: '#B66A0E', bg: '#F8EACB' },
   esc: { Icon: ArrowUpRight, c: '#C25B3D', bg: '#F7DFD2' },
   close: { Icon: CheckCircle2, c: '#2E7D57', bg: '#D8EDE3' },
@@ -23,13 +23,13 @@ export function CasePanel({ s }: { s: SimState }) {
     <div className="float-card flex h-full flex-col overflow-hidden px-7 py-6">
       <div className="flex items-center gap-4">
         <motion.div key={s.events.length} initial={{ rotate: -8, scale: 0.9 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 12 }}>
-          <CaseFolder size={74} tone={st === 5 ? '#5DA687' : s.alert ? '#E9A23B' : '#2B7F7C'} />
+          <CaseFolder size={74} tone={st === 5 ? '#2F7357' : s.alert ? '#8F560E' : '#22706D'} />
         </motion.div>
         <div>
           <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.22em] text-muted">Expediente digital</p>
           <p className="font-display text-[26px] font-extrabold text-navy">{CASE.code}</p>
           <motion.span key={st} className="mt-1 inline-block rounded-full px-3 py-1 font-display text-[13px] font-extrabold text-white"
-            style={{ background: st === 5 ? '#5DA687' : st === 4 ? '#E27D5F' : '#2A5DA8' }} initial={{ scale: 0.6 }} animate={{ scale: 1 }}>
+            style={{ background: st === 5 ? '#2F7357' : st === 4 ? '#A94A32' : '#2A5DA8' }} initial={{ scale: 0.6 }} animate={{ scale: 1 }}>
             {s.events.length ? STATUS[st] : 'Sin abrir'}
           </motion.span>
         </div>

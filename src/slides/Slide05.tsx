@@ -9,10 +9,10 @@ import { CameraRig, Ground, Stage3D } from '../three/Stage3D'
 
 const OBJ = [
   { verb: 'Definir', m: 'Mes 1', c: '#2A5DA8', t: 'los requerimientos funcionales y no funcionales del sistema de información web, mediante el levantamiento de información con los actores institucionales.' },
-  { verb: 'Diseñar', m: 'Mes 2', c: '#2B7F7C', t: 'la arquitectura del sistema, sus componentes y las interfaces de usuario, definiendo el modelo de base de datos y los flujos de interacción entre los distintos roles institucionales.' },
-  { verb: 'Codificar', m: 'Meses 3–4', c: '#5DA687', t: 'los módulos del sistema con base en los requerimientos definidos, incluyendo la gestión de casos, la aplicación de los protocolos institucionales y la generación de reportes e indicadores.' },
-  { verb: 'Realizar', m: 'Mes 5', c: '#E9A23B', t: 'un proceso de testing que incluya pruebas de sistema y de aceptación, verificando el funcionamiento de cada módulo y la información registrada.' },
-  { verb: 'Documentar', m: 'Mes 6', c: '#E27D5F', t: 'el sistema desarrollado mediante manuales técnicos y de usuarios dirigidos a los actores institucionales encargados de la gestión de los casos.' },
+  { verb: 'Diseñar', m: 'Mes 2', c: '#22706D', t: 'la arquitectura del sistema, sus componentes y las interfaces de usuario, definiendo el modelo de base de datos y los flujos de interacción entre los distintos roles institucionales.' },
+  { verb: 'Codificar', m: 'Meses 3–4', c: '#2F7357', t: 'los módulos del sistema con base en los requerimientos definidos, incluyendo la gestión de casos, la aplicación de los protocolos institucionales y la generación de reportes e indicadores.' },
+  { verb: 'Realizar', m: 'Mes 5', c: '#8F560E', t: 'un proceso de testing que incluya pruebas de sistema y de aceptación, verificando el funcionamiento de cada módulo y la información registrada.' },
+  { verb: 'Documentar', m: 'Mes 6', c: '#A94A32', t: 'el sistema desarrollado mediante manuales técnicos y de usuarios dirigidos a los actores institucionales encargados de la gestión de los casos.' },
 ]
 /** Estaciones del camino (x, z) en zigzag. */
 const ST: [number, number][] = [[-4.4, 1.2], [-2.2, -0.6], [0, 1.0], [2.2, -0.6], [4.4, 1.2]]

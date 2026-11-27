@@ -7,7 +7,7 @@
   --color-sand: #E7DDCD;
   --color-navy: #15324F;
   --color-ink: #2A3F56;
-  --color-muted: #6B7C8F;
+  --color-muted: #55667A;
   --color-blue: #2A5DA8;
   --color-teal: #2B7F7C;
   --color-sage: #5DA687;
@@ -18,6 +18,10 @@
   --color-amber: #E9A23B;
   --color-butter: #F8EACB;
   --color-lilac: #DDD6F1;
+  /* Variantes oscuras para texto o para fondos con letra blanca (contraste AA) */
+  --color-sage-ink: #2F7357;
+  --color-coral-ink: #A94A32;
+  --color-amber-ink: #8F560E;
 
   --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;

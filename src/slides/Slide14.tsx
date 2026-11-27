@@ -6,24 +6,24 @@ import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
 
 const TEAM = [
   { n: 'Sophia Vanegas', i: 'SV', r: 'Análisis y levantamiento de requerimientos', c: '#2A5DA8', shape: 'organic' },
-  { n: 'Sebastián Patiño', i: 'SP', r: 'Diseño del sistema, arquitectura y modelado de la base de datos', c: '#2B7F7C', shape: 'organic-2' },
-  { n: 'Kevin Quiroga', i: 'KQ', r: 'Desarrollo e integración de módulos, pruebas y documentación', c: '#5DA687', shape: 'organic' },
+  { n: 'Sebastián Patiño', i: 'SP', r: 'Diseño del sistema, arquitectura y modelado de la base de datos', c: '#22706D', shape: 'organic-2' },
+  { n: 'Kevin Quiroga', i: 'KQ', r: 'Desarrollo e integración de módulos, pruebas y documentación', c: '#2F7357', shape: 'organic' },
 ]
 const COSTS = [
   { r: 'Hosting', v: 450000, c: '#2A5DA8' },
-  { r: 'Conectividad a internet', v: 150000, c: '#2B7F7C' },
-  { r: 'Almacenamiento y copias de seguridad', v: 120000, c: '#5DA687' },
-  { r: 'Transporte', v: 100000, c: '#E9A23B' },
+  { r: 'Conectividad a internet', v: 150000, c: '#22706D' },
+  { r: 'Almacenamiento y copias de seguridad', v: 120000, c: '#2F7357' },
+  { r: 'Transporte', v: 100000, c: '#8F560E' },
   { r: 'Dominio web', v: 80000, c: '#7C6BC4' },
-  { r: 'Papelería e impresiones', v: 50000, c: '#E27D5F' },
+  { r: 'Papelería e impresiones', v: 50000, c: '#A94A32' },
   { r: 'Imprevistos (10 %)', v: 95000, c: '#B9C4D0' },
 ]
 const GANTT = [
   { t: 'Definición de requerimientos', s: 0, e: 1, c: '#2A5DA8' },
-  { t: 'Diseño: arquitectura, componentes, interfaces y base de datos', s: 1, e: 2, c: '#2B7F7C' },
-  { t: 'Codificación e integración de módulos', s: 2, e: 4, c: '#5DA687' },
-  { t: 'Testing y pruebas de aceptación', s: 4, e: 5, c: '#E9A23B' },
-  { t: 'Documentación técnica y de usuarios', s: 5, e: 6, c: '#E27D5F' },
+  { t: 'Diseño: arquitectura, componentes, interfaces y base de datos', s: 1, e: 2, c: '#22706D' },
+  { t: 'Codificación e integración de módulos', s: 2, e: 4, c: '#2F7357' },
+  { t: 'Testing y pruebas de aceptación', s: 4, e: 5, c: '#8F560E' },
+  { t: 'Documentación técnica y de usuarios', s: 5, e: 6, c: '#A94A32' },
 ]
 const money = (n: number) => '$' + n.toLocaleString('es-CO')
 const TOTAL = 1045000
@@ -36,7 +36,7 @@ export default function Slide14({ step }: SlideProps) {
     <div className="relative h-full w-full">
       <div className="absolute left-[110px] top-[100px] flex w-[1700px] items-end justify-between">
         <div>
-          <SlideHeader id={14} label="Aspectos administrativos" />
+          <SlideHeader id={13} label="Aspectos administrativos" />
           <MaskText text="Equipo, costos y cronograma" stagger={0.06} delay={0.3} className="title-xl mt-5 text-[56px]" />
         </div>
         <p className="pb-2 text-right text-[21px] text-muted">Estudiantes de Ingeniería en Sistemas y Telecomunicaciones<br />Universidad Católica de Pereira</p>

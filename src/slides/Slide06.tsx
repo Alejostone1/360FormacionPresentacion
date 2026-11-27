@@ -10,7 +10,7 @@ import { MODULES } from '../data/modules'
 import { Folder3D } from '../three/Props3D'
 import { CameraRig, Ground, Stage3D } from '../three/Stage3D'
 
-const COLORS = ['#2A5DA8', '#2B7F7C', '#5DA687', '#E9A23B', '#7C6BC4', '#E27D5F']
+const COLORS = ['#2A5DA8', '#22706D', '#2F7357', '#8F560E', '#7C6BC4', '#A94A32']
 const R = 3.3
 
 /** Plataforma 3D: núcleo con el expediente y seis módulos-isla conectados por puentes de luz. */
@@ -106,7 +106,7 @@ export default function Slide06(_: SlideProps) {
             </ul>
             {m.note && (
               <div className="mt-5 flex gap-3 rounded-[20px] bg-butter px-5 py-4 text-[17px] leading-snug text-ink">
-                <AlertTriangle size={22} className="mt-0.5 shrink-0 text-amber" /> {m.note}
+                <AlertTriangle size={22} className="mt-0.5 shrink-0 text-amber-ink" /> {m.note}
               </div>
             )}
           </motion.div>

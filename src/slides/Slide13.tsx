@@ -16,11 +16,11 @@ const C = [
   { n: 'RBAC', full: 'Control de acceso basado en roles', x: 530, y: 730, r: 68, bg: '#F7DFD2', d: 'Restringe y adapta la visualización y edición de datos sensibles según las competencias de cada cargo institucional.', s: 'Abduraham et al. (2026)' },
   { n: 'Alertas tempranas', full: 'Sistemas de alertas tempranas', x: 730, y: 740, r: 80, bg: '#DDD6F1', d: 'Notifican automáticamente sobre casos críticos, reincidencias o vencimiento de tiempos de respuesta, para decisiones preventivas basadas en evidencia.', s: 'Canabal Guzmán et al. (2026)' },
 ]
-const RAI = [['Promoción', '#5DA687'], ['Prevención', '#2B7F7C'], ['Atención', '#2A5DA8'], ['Seguimiento', '#15324F']]
+const RAI = [['Promoción', '#2F7357'], ['Prevención', '#22706D'], ['Atención', '#2A5DA8'], ['Seguimiento', '#15324F']]
 const TYPES = [
-  { t: 'Tipo I', d: 'Conflictos manejados inadecuadamente', c: '#5DA687', h: 120 },
-  { t: 'Tipo II', d: 'Agresiones, bullying y ciberacosos repetitivos que no constituyen delito', c: '#E9A23B', h: 150 },
-  { t: 'Tipo III', d: 'Conductas constitutivas de presuntos delitos', c: '#E27D5F', h: 180 },
+  { t: 'Tipo I', d: 'Conflictos manejados inadecuadamente', c: '#2F7357', h: 120 },
+  { t: 'Tipo II', d: 'Agresiones, bullying y ciberacosos repetitivos que no constituyen delito', c: '#8F560E', h: 150 },
+  { t: 'Tipo III', d: 'Conductas constitutivas de presuntos delitos', c: '#A94A32', h: 180 },
 ]
 
 /** 13 · Marco teórico: ecosistema conceptual, Ruta de Atención Integral y tipos de situación. */
@@ -30,7 +30,7 @@ export default function Slide13(_: SlideProps) {
   return (
     <div className="relative h-full w-full">
       <div className="absolute left-[110px] top-[100px]">
-        <SlideHeader id={13} label="Marco teórico · Fundamentos" />
+        <SlideHeader id={12} label="Marco teórico · Fundamentos" />
         <MaskText text="Conceptos que guían la gestión" stagger={0.06} delay={0.3} highlight={[0]} className="title-xl mt-5 text-[56px]" />
       </div>
       <Rise delay={1.2} className="absolute left-[110px] top-[245px] flex items-center gap-2 font-grotesk text-[16px] uppercase tracking-[0.2em] text-muted"><MousePointerClick size={15} className="text-teal" /> Toque un concepto</Rise>

@@ -9,7 +9,7 @@ const E = [0.22, 1, 0.36, 1] as const
 type P = { s: SimState; d: Dispatch<Action> }
 
 export function GameButton({ children, onClick, tone = 'teal', disabled = false, big = false }: { children: ReactNode; onClick: () => void; tone?: 'teal' | 'navy' | 'amber' | 'coral' | 'ghost'; disabled?: boolean; big?: boolean }) {
-  const bg = { teal: 'bg-teal text-white shadow-[0_8px_0_#1F5F5D]', navy: 'bg-navy text-white shadow-[0_8px_0_#0B1E31]', amber: 'bg-amber text-navy shadow-[0_8px_0_#B97A1C]', coral: 'bg-coral text-white shadow-[0_8px_0_#A9533A]', ghost: 'bg-white text-navy shadow-[0_8px_0_#D5CCBD]' }[tone]
+  const bg = { teal: 'bg-teal text-white shadow-[0_8px_0_#1F5F5D]', navy: 'bg-navy text-white shadow-[0_8px_0_#0B1E31]', amber: 'bg-amber text-navy shadow-[0_8px_0_#B97A1C]', coral: 'bg-coral-ink text-white shadow-[0_8px_0_#A9533A]', ghost: 'bg-white text-navy shadow-[0_8px_0_#D5CCBD]' }[tone]
   return (
     <motion.button type="button" onClick={onClick} disabled={disabled}
       className={`pointer-events-auto inline-flex items-center gap-3 rounded-full font-display font-extrabold transition disabled:cursor-not-allowed disabled:opacity-40 ${big ? 'px-10 py-5 text-[26px]' : 'px-7 py-3.5 text-[21px]'} ${bg}`}
@@ -45,7 +45,7 @@ export function Scenario1({ s, d }: P) {
         <AnimatePresence mode="wait">
           {s.s1 === 0 && (
             <Panel k="0">
-              <p className="eyebrow !text-[16px] !text-coral">Paso 1 · Recibir el reporte</p>
+              <p className="eyebrow !text-[16px] !text-coral-ink">Paso 1 · Recibir el reporte</p>
               <h4 className="mt-2 font-display text-[38px] font-extrabold leading-tight text-navy">Un docente llega con un reporte de convivencia</h4>
               <p className="mt-3 text-[22px] leading-snug text-ink">El sistema crea un expediente digital con código único de seguimiento.</p>
               <div className="mt-6"><GameButton big onClick={() => { d({ t: 'step1', from: 0, to: 1, who: 'Docente de aula', text: 'Reporte recibido. Expediente creado con código único.' }) }}>Recibir reporte <ArrowRight /></GameButton></div>
@@ -126,7 +126,7 @@ export function Scenario1({ s, d }: P) {
           )}
           {s.s1 === 5 && (
             <Panel k="5">
-              <p className="eyebrow !text-[16px] !text-sage">Paso 6 · Evolución del expediente</p>
+              <p className="eyebrow !text-[16px] !text-sage-ink">Paso 6 · Evolución del expediente</p>
               <h4 className="mt-2 font-display text-[36px] font-extrabold leading-tight text-navy">El caso ya no depende de una sola persona</h4>
               <p className="mt-3 text-[21px] leading-snug text-ink">Cada paso quedó registrado con su responsable en la línea de tiempo.</p>
               <div className="mt-6"><GameButton tone="amber" big onClick={() => { d({ t: 'complete', v: 0 }); d({ t: 'scenario', v: 1 }) }}>Escenario 2 <ArrowRight /></GameButton></div>
@@ -207,7 +207,7 @@ export function Scenario3({ s, d }: P) {
       <AnimatePresence>
         {s.alert && (
           <motion.div className="pointer-events-auto absolute right-6 top-24 flex w-[460px] gap-3 rounded-[24px] bg-butter px-6 py-4 shadow-xl" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0, scale: [1, 1.03, 1] }} exit={{ opacity: 0 }} transition={{ scale: { repeat: Infinity, duration: 1.2 } }}>
-            <ShieldAlert size={30} className="shrink-0 text-amber" />
+            <ShieldAlert size={30} className="shrink-0 text-amber-ink" />
             <p className="text-[19px] leading-snug text-ink"><b>Alerta automática.</b> La actuación pendiente superó el tiempo de respuesta. Registre la actuación o escale el caso.</p>
           </motion.div>
         )}
@@ -297,7 +297,7 @@ export function Scenario4({ s, d }: P) {
           </div>
         </Panel>
         <div className="flex flex-col gap-4">
-          <Panel className="!py-4 text-center"><motion.p key={data.pendientes} className="font-display text-[50px] font-extrabold leading-none text-coral" initial={{ scale: 0.4 }} animate={{ scale: 1 }}>{data.pendientes}</motion.p><p className="text-[16px] text-muted">pendientes</p></Panel>
+          <Panel className="!py-4 text-center"><motion.p key={data.pendientes} className="font-display text-[50px] font-extrabold leading-none text-coral-ink" initial={{ scale: 0.4 }} animate={{ scale: 1 }}>{data.pendientes}</motion.p><p className="text-[16px] text-muted">pendientes</p></Panel>
           <Panel className="!py-4 text-center"><motion.p key={data.alDia} className="font-display text-[50px] font-extrabold leading-none text-teal" initial={{ scale: 0.4 }} animate={{ scale: 1 }}>{data.alDia}%</motion.p><p className="text-[16px] text-muted">al día</p></Panel>
         </div>
       </div>

@@ -76,7 +76,7 @@ export default function Slide02({ step }: SlideProps) {
               <p className="mt-3 text-[28px] leading-snug text-ink">casos registrados en el SIUCE <b className="text-navy">entre 2020 y junio de 2025</b></p>
               <SourceNote className="mt-2 !text-[17px]">Acoso escolar, ciberacoso y agresión escolar · Ministerio de Educación Nacional (2025)</SourceNote>
               <div className="mt-7 rounded-[26px] bg-peach/80 px-6 py-5">
-                <p className="text-[20px] leading-snug text-ink"><b className="text-coral">Pereira, 24 de febrero de 2024.</b> Un hecho de violencia escolar en la I. E. Alfredo García evidenció la urgencia de fortalecer la identificación, atención y seguimiento oportuno (El Tiempo, 2024).</p>
+                <p className="text-[20px] leading-snug text-ink"><b className="text-coral-ink">Pereira, 24 de febrero de 2024.</b> Un hecho de violencia escolar en la I. E. Alfredo García evidenció la urgencia de fortalecer la identificación, atención y seguimiento oportuno (El Tiempo, 2024).</p>
               </div>
             </motion.div>
           )}

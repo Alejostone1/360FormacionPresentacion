@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, useState, type RefObject } from 'react'
 import * as THREE from 'three'
 import type { PersonLook } from '../components/illustrations/Person'
+import { SNAP } from './Stage3D'
 
 export type AvatarMode = 'idle' | 'walk' | 'wave' | 'talk' | 'jump' | 'point' | 'think'
 
@@ -47,7 +48,7 @@ export function Avatar({ look, to, from, face = 0, mode = 'idle', scale = 1, spe
     const dist = d.length()
     const walking = dist > 0.03
     if (walking) {
-      const step = Math.min(dist, speed * dt)
+      const step = SNAP ? dist : Math.min(dist, speed * dt)
       pos.current.add(d.normalize().multiplyScalar(step))
       const ang = Math.atan2(d.x, d.z)
       root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, ang, 0.18)

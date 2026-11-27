@@ -71,7 +71,7 @@ export default function Slide03({ step }: SlideProps) {
             <motion.div key={c} className="absolute flex w-[320px] -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-[22px] bg-white/85 px-5 py-3.5 shadow-[0_18px_40px_-22px_rgba(21,50,79,.5)]"
               style={{ left: p.x, top: p.y }} initial={{ opacity: 0, x: -80, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: i * 0.12, duration: 0.8, ease: EASE }}
               whileHover={{ scale: 1.05, rotate: -1 }}>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-peach font-grotesk text-[17px] font-bold text-coral">C{i + 1}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-peach font-grotesk text-[17px] font-bold text-coral-ink">C{i + 1}</span>
               <span className="font-display text-[21px] font-bold leading-tight text-navy">{c}</span>
             </motion.div>
           )
@@ -99,7 +99,7 @@ export default function Slide03({ step }: SlideProps) {
             <motion.div key={e} className={`absolute flex w-[320px] -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-[22px] px-5 py-3.5 shadow-[0_18px_40px_-22px_rgba(21,50,79,.5)] ${last ? 'bg-navy text-white' : 'bg-white/85'}`}
               style={{ left: p.x, top: p.y }} initial={{ opacity: 0, x: 80, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: 0.4 + i * 0.12, duration: 0.8, ease: EASE }}
               whileHover={{ scale: 1.05, rotate: 1 }}>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-grotesk text-[17px] font-bold ${last ? 'bg-coral text-white' : 'bg-sky text-blue'}`}>E{i + 1}</span>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-grotesk text-[17px] font-bold ${last ? 'bg-coral-ink text-white' : 'bg-sky text-blue'}`}>E{i + 1}</span>
               <span className={`font-display font-bold leading-tight ${last ? 'text-[19px]' : 'text-[21px] text-navy'}`}>{e}</span>
             </motion.div>
           )

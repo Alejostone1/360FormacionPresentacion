@@ -87,7 +87,7 @@ export default function Slide07({ step }: SlideProps) {
                 <div key={t} className="flex items-center">
                   <motion.span className="rounded-full px-6 py-3 font-display text-[22px] font-extrabold"
                     animate={{ backgroundColor: i <= f ? '#2B7F7C' : 'rgba(255,255,255,0)', color: i <= f ? '#FFFFFF' : '#6B7C8F', scale: i === f ? 1.1 : 1 }} transition={{ duration: 0.4 }}>{t}</motion.span>
-                  {i < FLOW.length - 1 && <span className="mx-2 text-[24px] text-sage">→</span>}
+                  {i < FLOW.length - 1 && <span className="mx-2 text-[24px] text-sage-ink">→</span>}
                 </div>
               ))}
             </div>

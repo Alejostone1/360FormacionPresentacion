@@ -39,7 +39,7 @@ function DailyTicker() {
   return (
     <div className="mt-3 flex items-center gap-3">
       <div className="relative h-3 w-[200px] overflow-hidden rounded-full bg-navy/10"><motion.div className="h-full bg-sage" animate={{ width: `${(n / 77) * 100}%` }} transition={{ duration: 0.1 }} /></div>
-      <span className="font-display text-[20px] font-extrabold tabular text-sage">{n}/77 hoy</span>
+      <span className="font-display text-[20px] font-extrabold tabular text-sage-ink">{n}/77 hoy</span>
     </div>
   )
 }

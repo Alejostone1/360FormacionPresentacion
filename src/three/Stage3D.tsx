@@ -3,6 +3,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 
+/** Modo de revisión (?snap): las transiciones 3D saltan al estado final. */
+export const SNAP = typeof location !== "undefined" && location.search.includes("snap")
+
 /** Lienzo 3D preparado para vivir dentro del escenario escalado (usa offsetSize). */
 export function Stage3D({ children, camera = [0, 4, 9], fov = 35, className = '', shadowScale = 14 }:
   { children: ReactNode; camera?: [number, number, number]; fov?: number; className?: string; shadowScale?: number }) {
@@ -23,8 +26,8 @@ export function CameraRig({ pos, look = [0, 1, 0], ease = 0.04 }: { pos: [number
   const { camera } = useThree()
   const lk = useRef(new THREE.Vector3(...look))
   useFrame(() => {
-    camera.position.lerp(new THREE.Vector3(...pos), ease)
-    lk.current.lerp(new THREE.Vector3(...look), ease)
+    camera.position.lerp(new THREE.Vector3(...pos), SNAP ? 1 : ease)
+    lk.current.lerp(new THREE.Vector3(...look), SNAP ? 1 : ease)
     camera.lookAt(lk.current)
   })
   return null

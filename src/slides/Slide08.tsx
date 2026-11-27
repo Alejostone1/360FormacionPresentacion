@@ -10,10 +10,10 @@ import { mission } from '../simulator/mission'
 import { Stage3D } from '../three/Stage3D'
 
 const TABS = [
-  { t: 'Reporte', Icon: FileWarning, c: '#E27D5F' },
-  { t: 'Intervención', Icon: Users, c: '#2B7F7C' },
+  { t: 'Reporte', Icon: FileWarning, c: '#A94A32' },
+  { t: 'Intervención', Icon: Users, c: '#22706D' },
   { t: 'Seguimiento', Icon: TimerReset, c: '#2A5DA8' },
-  { t: 'Indicadores', Icon: BarChart3, c: '#5DA687' },
+  { t: 'Indicadores', Icon: BarChart3, c: '#2F7357' },
 ]
 
 /** 08 · Simulador jugable Convivencia 360: escena 3D + interfaz de juego + expediente vivo. */
@@ -34,11 +34,11 @@ export default function Slide08(_: SlideProps) {
       {/* Barra superior tipo juego */}
       <div className="absolute left-[50px] right-[50px] top-[34px] flex items-center justify-between">
         <div className="flex items-center gap-5">
-          <motion.span className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-navy text-amber shadow-[0_10px_0_#0B1E31]" initial={{ rotate: -30, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.3 }}>
+          <motion.span className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-navy text-amber-ink shadow-[0_10px_0_#0B1E31]" initial={{ rotate: -30, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.3 }}>
             <Gamepad2 size={38} />
           </motion.span>
           <div>
-            <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.24em] text-amber">08 · Simulador interactivo</p>
+            <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.24em] text-[#9A5E12]">08 · Simulador interactivo</p>
             <p className="title-xl whitespace-nowrap text-[40px]">Convivencia 360 <span className="grad-text">· Case Simulator</span></p>
           </div>
           <div className="ml-4 flex items-center gap-3 rounded-full bg-white/80 px-4 py-2">
@@ -55,7 +55,7 @@ export default function Slide08(_: SlideProps) {
                 animate={{ backgroundColor: on ? c : 'rgba(255,255,255,.9)', color: on ? '#FFFFFF' : '#15324F', y: on ? -4 : 0 }}
                 style={{ boxShadow: on ? `0 8px 0 ${c}99` : '0 6px 0 #E3DACB' }} whileHover={{ y: -5 }} whileTap={{ y: 4 }}>
                 <Icon size={22} /> {i + 1}. {t}
-                {s.done[i] && <motion.span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-sage text-white" initial={{ scale: 0 }} animate={{ scale: [0, 1.4, 1] }}><Check size={15} /></motion.span>}
+                {s.done[i] && <motion.span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-sage-ink text-white" initial={{ scale: 0 }} animate={{ scale: [0, 1.4, 1] }}><Check size={15} /></motion.span>}
               </motion.button>
             )
           })}
@@ -92,7 +92,7 @@ export default function Slide08(_: SlideProps) {
           </motion.span>
           <AnimatePresence mode="wait">
             <motion.div key={m.text} className="min-w-0 flex-1" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
-              <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.2em] text-amber">Misión · {m.step}</p>
+              <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.2em] text-amber-ink">Misión · {m.step}</p>
               <p className="font-display text-[27px] font-extrabold leading-tight">{m.text}</p>
             </motion.div>
           </AnimatePresence>

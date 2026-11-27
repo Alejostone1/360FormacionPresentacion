@@ -1,84 +1,124 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { CountUp } from '../components/animations/CountUp'
-import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
+import { EASE } from '../components/animations/Reveal'
+import { SlideHeader, SourceNote, type SlideProps } from '../components/ui/SlideHeader'
 
-const CATS = [
-  { t: 'Descartados o no directamente aplicables', c: '#8FA0B3', bg: '#E9EDF2', why: 'Bienestar universitario, egresados o consejería sin flujos de convivencia escolar.',
-    studies: ['Murillo-Vargas et al. (2021)', 'Universidad de Nariño – SIRED (2025)', 'Balmores et al. (2024)', 'Peralta y Ramirez (2026)'] },
-  { t: 'Aportan parcialmente', c: '#2A5DA8', bg: '#DEE8F5', why: 'Sustento teórico, normativo y procedimental, sin plataforma web de gestión de casos.',
-    studies: ['Fernández Suárez et al. (2024)', 'Arias Arias (2023)', 'Ghasemisarukolai et al. (2026)', 'Medina Carbajal y Ortega Cabrejos (2025)', 'Nygaard et al. (2024)', 'Keeton et al. (2024)'] },
-  { t: 'Directamente relacionados', c: '#2B7F7C', bg: '#D8EDE3', why: 'Articulan la variable tecnológica con la variable educativa y psicosocial: el corpus central.',
-    studies: ['Canabal Guzmán et al. (2026)', 'Zenteno-Osorio y Leal-Soto (2023)', 'Acosta Núñez (2021)', 'Arias Ortiz et al. – BID (2023)', 'Evans et al. (2022)', 'Terán-Tejada et al. (2023)', 'Astuti et al. (2026)', 'Meyer et al. (2025)', 'Abduraham et al. (2026)', 'Yulianto y Khoirunnisya (2026)'] },
-]
-const PAPERS = CATS.flatMap((c, ci) => c.studies.map((s, k) => ({ ci, k, s })))
+const DocsScene = lazy(() => import('../three/scenes/DocsScene'))
+
 const SOURCES = ['Google Scholar', 'SciELO', 'Saber UCV', 'Ciencia Latina', 'BID', 'Repositorio UNAD', 'SIRED · U. de Nariño']
 const FIELDS = ['Título', 'Autores', 'Año', 'Tipología', 'Resumen analítico', 'Palabras clave', 'Variables independientes', 'Variable dependiente']
-const BASKET = [{ x: 960, y: 650 }, { x: 1300, y: 650 }, { x: 1650, y: 630 }]
+const CATS = [
+  { t: 'Descartados o no directamente aplicables', c: '#5B6B7D', why: 'Bienestar universitario, seguimiento a egresados o consejería sin flujos de convivencia escolar.',
+    studies: ['Murillo-Vargas et al. (2021)', 'Universidad de Nariño – SIRED (2025)', 'Balmores et al. (2024)', 'Peralta y Ramirez (2026)'] },
+  { t: 'Aportan parcialmente', c: '#2A5DA8', why: 'Sustento teórico, normativo y procedimental, pero sin una plataforma web de gestión de casos.',
+    studies: ['Fernández Suárez et al. (2024)', 'Arias Arias (2023)', 'Ghasemisarukolai et al. (2026)', 'Medina Carbajal y Ortega Cabrejos (2025)', 'Nygaard et al. (2024)', 'Keeton et al. (2024)'] },
+  { t: 'Corpus central: directamente relacionados', c: '#22706D', why: 'Articulan la variable tecnológica (sistemas web, roles, bases de datos) con la educativa y psicosocial.',
+    studies: ['Canabal Guzmán et al. (2026)', 'Zenteno-Osorio y Leal-Soto (2023)', 'Acosta Núñez (2021)', 'Arias Ortiz et al. – BID (2023)', 'Evans et al. (2022)', 'Terán-Tejada et al. (2023)', 'Astuti et al. (2026)', 'Meyer et al. (2025)', 'Abduraham et al. (2026)', 'Yulianto y Khoirunnisya (2026)'] },
+]
+const STEPS = ['Revisión', 'Clasificación', 'Hallazgos', 'Vacío']
 
-/** 10 · Estado del arte: cómo se revisó la literatura y cómo se clasificaron los 20 estudios. */
-export default function Slide10({ step }: SlideProps) {
+const Panel = ({ k, children }: { k: string; children: ReactNode }) => (
+  <motion.div key={k} initial={{ opacity: 0, x: -40, filter: 'blur(8px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, x: 30, filter: 'blur(8px)' }} transition={{ duration: 0.55, ease: EASE }}>
+    {children}
+  </motion.div>
+)
+
+/** 10 · Estado del arte: los 20 documentos se revisan, se clasifican, revelan hallazgos y el vacío investigativo. */
+export default function Slide10({ step, setStep }: SlideProps) {
   const [sel, setSel] = useState(2)
-  const sorted = step >= 1
-  const paperPos = (p: (typeof PAPERS)[number], i: number) => {
-    if (!sorted) return { x: 980 + (i % 5) * 150, y: 280 + Math.floor(i / 5) * 105, r: (i % 3) - 1 }
-    const b = BASKET[p.ci], n = CATS[p.ci].studies.length
-    const col = p.k % (n > 6 ? 4 : 3), row = Math.floor(p.k / (n > 6 ? 4 : 3))
-    return { x: b.x - (n > 6 ? 105 : 80) + col * 70, y: b.y - 150 - row * 62, r: (p.k % 2 ? 6 : -6) }
-  }
   return (
     <div className="relative h-full w-full">
-      <div className="absolute left-[110px] top-[110px] w-[760px]">
-        <SlideHeader id={10} label="Estado del arte · Revisión" />
-        <MaskText text="Veinte estudios, tres niveles de relación" stagger={0.06} delay={0.3} highlight={[0, 1]} className="title-xl mt-6 text-[64px] leading-[1.03]" />
-        <div className="mt-8 flex items-end gap-10">
-          <Rise delay={0.6}><p className="title-xl grad-text text-[110px] leading-none"><CountUp to={20} delay={0.6} duration={1.4} /></p><p className="eyebrow !text-muted">estudios</p></Rise>
-          <Rise delay={0.8}><p className="title-xl text-[64px] leading-none">2021–2026</p><p className="eyebrow !text-muted">español e inglés</p></Rise>
-        </div>
-        <Rise delay={1} className="mt-8 flex flex-wrap gap-2">
-          {SOURCES.map((s, i) => <motion.span key={s} className="chip px-4 py-2 font-display text-[19px] font-bold text-navy" animate={{ y: [0, -5, 0] }} transition={{ duration: 3 + i * 0.4, repeat: Infinity }}>{s}</motion.span>)}
-        </Rise>
-        <Rise delay={1.2} className="mt-7">
-          <p className="eyebrow mb-3">Matriz de variables (Excel)</p>
-          <div className="flex flex-wrap gap-2">{FIELDS.map((f) => <span key={f} className="rounded-full bg-sky/80 px-3 py-1 text-[18px] text-blue">{f}</span>)}</div>
-        </Rise>
+      <div className="absolute inset-y-0 right-0 w-[1120px]">
+        <Suspense fallback={null}><DocsScene step={step} sel={sel} onSel={setSel} /></Suspense>
       </div>
 
-      {/* Canastas de clasificación */}
-      <AnimatePresence>
-        {sorted && CATS.map((c, i) => (
-          <motion.button key={c.t} type="button" onClick={() => setSel(i)} onMouseEnter={() => setSel(i)} aria-pressed={sel === i}
-            className="absolute flex w-[300px] -translate-x-1/2 flex-col items-center rounded-[60px_60px_80px_80px] px-4 pb-5 pt-[190px] text-center"
-            style={{ left: BASKET[i].x, top: BASKET[i].y - 230, background: c.bg }}
-            initial={{ opacity: 0, y: 80 }} animate={{ opacity: 1, y: 0, scale: sel === i ? 1.04 : 1 }} exit={{ opacity: 0 }} transition={{ delay: i * 0.12, duration: 0.7, ease: EASE }}>
-            <p className="font-display text-[56px] font-extrabold leading-none" style={{ color: c.c }}>{c.studies.length}</p>
-            <p className="mt-1 font-display text-[20px] font-extrabold leading-tight text-navy">{c.t}</p>
-          </motion.button>
-        ))}
-      </AnimatePresence>
+      <div className="absolute left-[110px] top-[96px] w-[760px]">
+        <SlideHeader id={10} label="Estado del arte" />
+        {/* Etapas de la revisión */}
+        <div className="mt-6 flex gap-2">
+          {STEPS.map((t, i) => (
+            <motion.button key={t} type="button" onClick={() => setStep(i)} className="rounded-full px-5 py-2 font-display text-[19px] font-extrabold"
+              animate={{ backgroundColor: i === step ? '#15324F' : i < step ? '#D8EDE3' : 'rgba(255,255,255,.8)', color: i === step ? '#FFFFFF' : i < step ? '#22706D' : '#4A5B6E' }}>
+              {i + 1}. {t}
+            </motion.button>
+          ))}
+        </div>
 
-      {PAPERS.map((p, i) => {
-        const q = paperPos(p, i)
-        return (
-          <motion.div key={p.s} title={p.s} className="pointer-events-none absolute h-[58px] w-[46px] rounded-[8px] bg-white shadow-[0_10px_22px_-10px_rgba(21,50,79,.45)]"
-            initial={{ opacity: 0, left: 1350, top: -100, rotate: 40 }}
-            animate={{ opacity: sorted && sel !== p.ci ? 0.55 : 1, left: q.x, top: q.y, rotate: q.r }}
-            transition={{ duration: 1.1, delay: sorted ? i * 0.03 : 0.4 + i * 0.05, ease: EASE }}>
-            <div className="mx-2 mt-2.5 space-y-1.5"><div className="h-1.5 rounded" style={{ background: sorted ? CATS[p.ci].c : '#C9D2DC' }} />{[1, 2].map((k) => <div key={k} className="h-1 rounded bg-sand" />)}</div>
-          </motion.div>
-        )
-      })}
-
-      <AnimatePresence mode="wait">
-        {sorted && (
-          <motion.div key={sel} className="absolute bottom-[125px] left-[810px] w-[1020px] rounded-[26px] px-7 py-4" style={{ background: 'rgba(255,255,255,.7)' }}
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-            <p className="text-[20px] leading-snug text-ink"><b style={{ color: CATS[sel].c }}>{CATS[sel].t}.</b> {CATS[sel].why}</p>
-            <p className="mt-1.5 text-[17px] leading-snug text-muted">{CATS[sel].studies.join(' · ')}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <div className="mt-8">
+          <AnimatePresence mode="wait">
+            {step === 0 && (
+              <Panel k="0">
+                <h2 className="title-xl text-[62px] leading-[1.04]">Así se revisaron los <span className="grad-text">antecedentes</span></h2>
+                <div className="mt-7 flex items-end gap-12">
+                  <div><p className="title-xl grad-text text-[120px] leading-none"><CountUp to={20} duration={1.4} /></p><p className="font-display text-[22px] font-bold text-ink">estudios recopilados</p></div>
+                  <div><p className="title-xl text-[70px] leading-none">2021–2026</p><p className="font-display text-[22px] font-bold text-ink">en español e inglés</p></div>
+                </div>
+                <p className="mt-7 font-grotesk text-[16px] font-bold uppercase tracking-[0.2em] text-[#22706D]">Fuentes consultadas</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {SOURCES.map((s, i) => <motion.span key={s} className="chip px-4 py-2 font-display text-[18px] font-bold text-navy" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.06 }}>{s}</motion.span>)}
+                </div>
+                <p className="mt-6 font-grotesk text-[16px] font-bold uppercase tracking-[0.2em] text-[#22706D]">Matriz de variables en Excel</p>
+                <div className="mt-2 flex flex-wrap gap-2">{FIELDS.map((f) => <span key={f} className="rounded-full bg-sky px-3 py-1 text-[17px] font-semibold text-[#1F4C88]">{f}</span>)}</div>
+              </Panel>
+            )}
+            {step === 1 && (
+              <Panel k="1">
+                <h2 className="title-xl text-[58px] leading-[1.04]">Tres niveles de relación con el proyecto</h2>
+                <div className="mt-6 space-y-3">
+                  {CATS.map((c, i) => (
+                    <motion.button key={c.t} type="button" onClick={() => setSel(i)} className={`block w-full rounded-[24px] px-6 py-4 text-left transition ${sel === i ? 'bg-white shadow-[0_20px_50px_-24px_rgba(21,50,79,.5)]' : 'bg-white/50'}`}
+                      whileHover={{ x: 6 }}>
+                      <p className="flex items-center gap-3 font-display text-[23px] font-extrabold" style={{ color: c.c }}><span className="text-[34px] tabular">{c.studies.length}</span>{c.t}</p>
+                      {sel === i && (
+                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
+                          <p className="mt-1 text-[19px] leading-snug text-ink">{c.why}</p>
+                          <p className="mt-2 text-[16px] leading-snug text-[#4A5B6E]">{c.studies.join(' · ')}</p>
+                        </motion.div>
+                      )}
+                    </motion.button>
+                  ))}
+                </div>
+              </Panel>
+            )}
+            {step === 2 && (
+              <Panel k="2">
+                <h2 className="title-xl text-[56px] leading-[1.04]">Lo que demostraron los antecedentes</h2>
+                <div className="mt-6 space-y-4">
+                  <div className="flex items-center gap-5 rounded-[26px] bg-white/85 px-6 py-4">
+                    <p className="w-[220px] shrink-0 font-display text-[44px] font-extrabold leading-none text-[#22706D]">+<CountUp to={50} />%</p>
+                    <p className="text-[20px] leading-snug text-ink">casos efectivamente atendidos y <b>40,42 %</b> de optimización del tiempo de gestión · <i>Terán-Tejada et al. (2023)</i></p>
+                  </div>
+                  <div className="flex items-center gap-5 rounded-[26px] bg-white/85 px-6 py-4">
+                    <p className="w-[220px] shrink-0 font-display text-[34px] font-extrabold leading-tight text-[#1F4C88]">2–3 días<br />→ 3–5 h</p>
+                    <p className="text-[20px] leading-snug text-ink">reducción del tiempo de procesamiento de casos · <i>Yulianto y Khoirunnisya (2026)</i></p>
+                  </div>
+                  <div className="flex items-center gap-5 rounded-[26px] bg-white/85 px-6 py-4">
+                    <p className="w-[220px] shrink-0 font-display text-[44px] font-extrabold leading-none text-[#3A7D61]"><CountUp to={87.7} decimals={1} />%</p>
+                    <p className="text-[20px] leading-snug text-ink">viabilidad técnica y operativa de un sistema web de reporte de casos · <i>Astuti et al. (2026)</i></p>
+                  </div>
+                </div>
+                <p className="mt-5 text-[19px] leading-snug text-ink"><b className="text-navy">Antecedente nacional más cercano:</b> Canabal Guzmán et al. (2026), plataforma de alertas tempranas en Montería.</p>
+                <SourceNote className="mt-3 !text-[16px] italic">Resultados reportados por cada antecedente; no se atribuyen al sistema propuesto.</SourceNote>
+              </Panel>
+            )}
+            {step === 3 && (
+              <Panel k="3">
+                <p className="font-grotesk text-[18px] font-bold uppercase tracking-[0.22em] text-[#B4533A]">Vacío investigativo</p>
+                <h2 className="title-xl mt-4 text-[54px] leading-[1.12]">Nadie integra todo en <span className="grad-text">una sola plataforma</span></h2>
+                <ul className="mt-7 space-y-3">
+                  {['Los seis roles institucionales', 'La orientación normativa (Ley 1620, Decreto 1965 y Decreto 1421)', 'El seguimiento y el escalamiento con control de tiempos', 'Los indicadores estadísticos'].map((t, i) => (
+                    <motion.li key={t} className="flex items-center gap-4 text-[24px] leading-snug text-ink" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.15 }}>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#22706D] font-display text-[18px] font-extrabold text-white">{i + 1}</span>{t}
+                    </motion.li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-[20px] leading-snug text-[#4A5B6E]">El sistema propuesto busca responder a esa necesidad en el contexto educativo colombiano.</p>
+              </Panel>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
     </div>
   )
 }

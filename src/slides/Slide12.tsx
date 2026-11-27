@@ -37,7 +37,7 @@ const SCRIPT: { tag: string; c: string; line: string }[][] = [
     { tag: '01', c: '#61DAFB', line: 'React · el usuario registra una actuación en el expediente' },
     { tag: '02', c: '#FFD43B', line: 'HTTP/HTTPS → API REST en Python: valida rol y reglas' },
     { tag: '03', c: '#F29111', line: 'Python → MySQL: guarda la actuación en el repositorio' },
-    { tag: '04', c: '#5DA687', line: 'MySQL → Python → React: la vista se actualiza' },
+    { tag: '04', c: '#2F7357', line: 'MySQL → Python → React: la vista se actualiza' },
   ],
 ]
 
@@ -87,7 +87,7 @@ export default function Slide12({ step }: SlideProps) {
       </svg>
 
       <div className="absolute left-[110px] top-[100px] w-[860px]">
-        <SlideHeader id={12} label="Marco teórico · Tecnologías" />
+        <SlideHeader id={11} label="Marco teórico · Tecnologías" />
         <MaskText text="Arquitectura cliente-servidor en tres capas" stagger={0.06} delay={0.3} highlight={[0, 1]} className="title-xl mt-5 text-[62px] leading-[1.04]" />
       </div>
 
@@ -95,7 +95,7 @@ export default function Slide12({ step }: SlideProps) {
       <motion.div className="absolute left-[110px] top-[360px] w-[860px] overflow-hidden rounded-[30px] shadow-[0_40px_80px_-40px_rgba(21,50,79,.7)]" style={{ background: '#13263B' }}
         initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8, ease: EASE }}>
         <div className="flex items-center gap-2 border-b border-white/10 px-6 py-4">
-          {['#E27D5F', '#E9A23B', '#5DA687'].map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full" style={{ background: c }} />)}
+          {['#A94A32', '#8F560E', '#2F7357'].map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full" style={{ background: c }} />)}
           <span className="ml-4 font-grotesk text-[17px] text-white/60">convivencia360 · {full ? 'ciclo de una petición' : LAYERS[focus].tech.toLowerCase()}</span>
         </div>
         <div className="min-h-[380px] px-7 py-6 font-grotesk text-[23px] leading-[1.6]">
@@ -146,8 +146,8 @@ export default function Slide12({ step }: SlideProps) {
       {/* Paquetes de datos */}
       {step >= 1 && <Packet from={CY[0]} to={CY[1]} label="petición JSON" color="#2A5DA8" delay={0.4} />}
       {step >= 2 && <Packet from={CY[1]} to={CY[2]} label="consulta SQL" color="#4479A1" delay={1.2} />}
-      {step >= 3 && <Packet from={CY[2]} to={CY[1]} label="registros" color="#E9A23B" delay={2} up />}
-      {step >= 3 && <Packet from={CY[1]} to={CY[0]} label="respuesta" color="#5DA687" delay={2.8} up />}
+      {step >= 3 && <Packet from={CY[2]} to={CY[1]} label="registros" color="#8F560E" delay={2} up />}
+      {step >= 3 && <Packet from={CY[1]} to={CY[0]} label="respuesta" color="#2F7357" delay={2.8} up />}
     </div>
   )
 }
