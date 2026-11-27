@@ -30,7 +30,6 @@ const Panel = ({ children, className = '', k }: { children: ReactNode; className
 const S1 = ['Recibir', 'Consultar', 'Antecedentes', 'Tipo', 'Asignar', 'Evolución']
 
 export function Scenario1({ s, d }: P) {
-  const go = (n: number) => d({ t: 's1', v: n })
   const typeOk = s.type === 'II'
   return (
     <div className="pointer-events-none absolute inset-0 p-6">
@@ -49,7 +48,7 @@ export function Scenario1({ s, d }: P) {
               <p className="eyebrow !text-[16px] !text-coral">Paso 1 · Recibir el reporte</p>
               <h4 className="mt-2 font-display text-[38px] font-extrabold leading-tight text-navy">Un docente llega con un reporte de convivencia</h4>
               <p className="mt-3 text-[22px] leading-snug text-ink">El sistema crea un expediente digital con código único de seguimiento.</p>
-              <div className="mt-6"><GameButton big onClick={() => { d({ t: 'log', who: 'Docente de aula', text: 'Reporte recibido. Expediente creado con código único.' }); go(1) }}>Recibir reporte <ArrowRight /></GameButton></div>
+              <div className="mt-6"><GameButton big onClick={() => { d({ t: 'step1', from: 0, to: 1, who: 'Docente de aula', text: 'Reporte recibido. Expediente creado con código único.' }) }}>Recibir reporte <ArrowRight /></GameButton></div>
             </Panel>
           )}
           {s.s1 === 1 && (
@@ -61,7 +60,7 @@ export function Scenario1({ s, d }: P) {
                 ))}
               </div>
               <p className="mt-4 rounded-[20px] bg-sky/80 px-5 py-3 text-[20px] leading-snug text-ink">{CASE.description}</p>
-              <div className="mt-5"><GameButton onClick={() => { d({ t: 'log', who: 'Coord. convivencia', text: 'Consulta de la información del caso y de los testigos.' }); go(2) }}>Revisar antecedentes <ArrowRight size={20} /></GameButton></div>
+              <div className="mt-5"><GameButton onClick={() => { d({ t: 'step1', from: 1, to: 2, who: 'Coord. convivencia', text: 'Consulta de la información del caso y de los testigos.' }) }}>Revisar antecedentes <ArrowRight size={20} /></GameButton></div>
             </Panel>
           )}
           {s.s1 === 2 && (
@@ -75,7 +74,7 @@ export function Scenario1({ s, d }: P) {
                   </motion.div>
                 ))}
               </div>
-              <div className="mt-5"><GameButton onClick={() => { d({ t: 'log', who: 'Coord. convivencia', text: 'Revisión del historial del estudiante en el expediente.' }); go(3) }}>Identificar la situación <ArrowRight size={20} /></GameButton></div>
+              <div className="mt-5"><GameButton onClick={() => { d({ t: 'step1', from: 2, to: 3, who: 'Coord. convivencia', text: 'Revisión del historial del estudiante en el expediente.' }) }}>Identificar la situación <ArrowRight size={20} /></GameButton></div>
             </Panel>
           )}
           {s.s1 === 3 && (
@@ -103,7 +102,7 @@ export function Scenario1({ s, d }: P) {
                   </motion.p>
                 )}
               </AnimatePresence>
-              <div className="mt-4"><GameButton disabled={!s.category || !typeOk} onClick={() => { d({ t: 'log', who: 'Coord. convivencia', text: `Clasificación: ${s.category} · Situación Tipo II (orientación normativa del sistema).` }); go(4) }}>Asignar responsables <ArrowRight size={20} /></GameButton></div>
+              <div className="mt-4"><GameButton disabled={!s.category || !typeOk} onClick={() => { d({ t: 'step1', from: 3, to: 4, who: 'Coord. convivencia', text: `Clasificación: ${s.category} · Situación Tipo II (orientación normativa del sistema).` }) }}>Asignar responsables <ArrowRight size={20} /></GameButton></div>
             </Panel>
           )}
           {s.s1 === 4 && (
@@ -122,7 +121,7 @@ export function Scenario1({ s, d }: P) {
                   )
                 })}
               </div>
-              <div className="mt-5"><GameButton disabled={!s.assigned.length} onClick={() => { d({ t: 'status', v: 1, who: 'Coord. convivencia', text: `Actuaciones asignadas a: ${s.assigned.join(', ')}.` }); go(5) }}>Ver la evolución <ArrowRight size={20} /></GameButton></div>
+              <div className="mt-5"><GameButton disabled={!s.assigned.length} onClick={() => { if (s.s1 === 4) { d({ t: 'status', v: 1, who: 'Coord. convivencia', text: `Actuaciones asignadas a: ${s.assigned.join(', ')}.` }); d({ t: 's1', v: 5 }) } }}>Ver la evolución <ArrowRight size={20} /></GameButton></div>
             </Panel>
           )}
           {s.s1 === 5 && (

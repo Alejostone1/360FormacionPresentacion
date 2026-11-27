@@ -15,7 +15,7 @@ const CATS = [
 const PAPERS = CATS.flatMap((c, ci) => c.studies.map((s, k) => ({ ci, k, s })))
 const SOURCES = ['Google Scholar', 'SciELO', 'Saber UCV', 'Ciencia Latina', 'BID', 'Repositorio UNAD', 'SIRED · U. de Nariño']
 const FIELDS = ['Título', 'Autores', 'Año', 'Tipología', 'Resumen analítico', 'Palabras clave', 'Variables independientes', 'Variable dependiente']
-const BASKET = [{ x: 960, y: 760 }, { x: 1300, y: 760 }, { x: 1650, y: 740 }]
+const BASKET = [{ x: 960, y: 650 }, { x: 1300, y: 650 }, { x: 1650, y: 630 }]
 
 /** 10 · Estado del arte: cómo se revisó la literatura y cómo se clasificaron los 20 estudios. */
 export default function Slide10({ step }: SlideProps) {

@@ -32,6 +32,7 @@ export const initial: SimState = {
 export type Action =
   | { t: 'scenario'; v: SimState['scenario'] }
   | { t: 's1'; v: number }
+  | { t: 'step1'; from: number; to: number; who?: string; text?: string }
   | { t: 'category'; v: string }
   | { t: 'type'; v: string }
   | { t: 'assign'; v: string }
@@ -55,6 +56,11 @@ export function reducer(s: SimState, a: Action): SimState {
   switch (a.t) {
     case 'scenario': return { ...s, scenario: a.v }
     case 's1': return { ...s, s1: a.v }
+    case 'step1': {
+      if (s.s1 !== a.from) return s
+      const n = a.text ? push(s, a.who ?? '', a.text) : s
+      return { ...n, s1: a.to }
+    }
     case 'category': return { ...s, category: a.v }
     case 'type': return { ...s, type: a.v }
     case 'assign': {
@@ -63,6 +69,7 @@ export function reducer(s: SimState, a: Action): SimState {
     }
     case 's2role': return { ...s, s2role: a.v }
     case 'act': {
+      if (s.events.some((e) => e.who === a.who && e.text === a.text)) return s
       const n = push(s, a.who, a.text, 'act')
       return { ...n, contributors: s.contributors.includes(a.who) ? s.contributors : [...s.contributors, a.who] }
     }
@@ -80,8 +87,10 @@ export function reducer(s: SimState, a: Action): SimState {
       if (s.mandatory.includes(a.v)) return s
       return push({ ...s, mandatory: [...s.mandatory, a.v], alert: false, pendingSince: s.day }, 'Responsable', `Actuación registrada: ${a.v}.`, 'act')
     }
-    case 'escalate': return push({ ...s, escalated: true, status: 4, alert: false }, 'Rector', 'Caso escalado a rectoría con soporte documental generado.', 'esc')
-    case 'close': return push({ ...s, status: 5, pendingSince: null, alert: false }, 'Psicorientador', 'Cierre del caso: actuaciones obligatorias completas y resolución registrada.', 'close')
+    case 'escalate': if (s.escalated) return s
+      return push({ ...s, escalated: true, status: 4, alert: false }, 'Rector', 'Caso escalado a rectoría con soporte documental generado.', 'esc')
+    case 'close': if (s.status === 5) return s
+      return push({ ...s, status: 5, pendingSince: null, alert: false }, 'Psicorientador', 'Cierre del caso: actuaciones obligatorias completas y resolución registrada.', 'close')
     case 'period': return { ...s, period: a.v }
     case 'complete': { const d = [...s.done] as SimState['done']; d[a.v] = true; return { ...s, done: d } }
     case 'log': return push(s, a.who, a.text, a.kind)
