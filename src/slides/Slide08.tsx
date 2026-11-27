@@ -1,124 +1,108 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { BarChart3, Check, FileWarning, Gamepad2, PartyPopper, Play, RotateCcw, Target, TimerReset, Users } from 'lucide-react'
-import { useEffect, useReducer, useState } from 'react'
-import type { SlideProps } from '../components/ui/SlideHeader'
-import { CasePanel } from '../simulator/CasePanel'
-import { Scenario1, Scenario2, Scenario3, Scenario4 } from '../simulator/Scenarios'
+import { AlertTriangle, ArrowUpRight, BarChart3, CheckCircle2, FileText, FolderOpen, Scale, Users } from 'lucide-react'
+import { EASE } from '../components/animations/Reveal'
+import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
+import { CASE } from '../simulator/data'
 import { SimScene3D } from '../simulator/SimScene3D'
-import { initial, reducer } from '../simulator/state'
-import { mission } from '../simulator/mission'
+import { initial, type SimState } from '../simulator/state'
 import { Stage3D } from '../three/Stage3D'
 
-const TABS = [
-  { t: 'Reporte', Icon: FileWarning, c: '#A94A32' },
-  { t: 'Intervención', Icon: Users, c: '#22706D' },
-  { t: 'Seguimiento', Icon: TimerReset, c: '#2A5DA8' },
-  { t: 'Indicadores', Icon: BarChart3, c: '#2F7357' },
+/** Seis momentos del recorrido de un caso ficticio por el sistema propuesto (según el alcance del documento). */
+const BEATS = [
+  { k: 'Reporte', mod: '4.2 Registro y gestión de casos', Icon: FolderOpen, c: '#2A5DA8', title: 'Un docente reporta una situación',
+    text: 'Se crea el expediente digital con código único, los datos del estudiante, los testigos y los soportes.',
+    log: 'Reporte recibido. Expediente creado con código único.', who: 'Docente de aula' },
+  { k: 'Clasificación', mod: '4.3 Normativa e informes', Icon: Scale, c: '#22706D', title: 'El coordinador clasifica el caso',
+    text: 'El sistema identifica el tipo de caso y muestra la normativa aplicable (Ley 1620, Decreto 1965) y la guía de actuación.',
+    log: 'Clasificación del caso con orientación normativa.', who: 'Coord. convivencia' },
+  { k: 'Asignación', mod: '4.1 Usuarios y roles', Icon: Users, c: '#7C6BC4', title: 'Se asignan responsables',
+    text: 'El caso se deriva a psicorientación y dirección de grupo. Ningún caso queda en manos de una sola persona.',
+    log: 'Actuaciones asignadas a psicorientador y director de grupo.', who: 'Coord. convivencia' },
+  { k: 'Seguimiento', mod: '4.4 Seguimiento y escalamiento', Icon: FileText, c: '#2F7357', title: 'Cada actor registra su actuación',
+    text: 'Entrevistas, plan de intervención y comunicación con la familia quedan en el historial del expediente.',
+    log: 'Valoración profesional y plan de intervención registrados.', who: 'Psicorientador' },
+  { k: 'Alerta', mod: 'Alertas y notificaciones', Icon: AlertTriangle, c: '#8F560E', title: 'Una actuación vence: salta la alerta',
+    text: 'El sistema avisa cuando se supera el tiempo de respuesta y permite escalar el caso a rectoría con soporte documental.',
+    log: 'Alerta por tiempo de respuesta. Caso escalado a rectoría.', who: 'Sistema' },
+  { k: 'Cierre e indicadores', mod: '4.5 Reportes e indicadores', Icon: BarChart3, c: '#A94A32', title: 'Cierre y decisiones con datos',
+    text: 'El caso se cierra al completar las actuaciones obligatorias; los indicadores apoyan la toma de decisiones.',
+    log: 'Cierre con actuaciones obligatorias completas.', who: 'Psicorientador' },
 ]
 
-/** 08 · Simulador jugable Convivencia 360: escena 3D + interfaz de juego + expediente vivo. */
-export default function Slide08(_: SlideProps) {
-  const [s, d] = useReducer(reducer, initial)
-  const Hud = [Scenario1, Scenario2, Scenario3, Scenario4][s.scenario]
-  const m = mission(s, d)
-  const [celebrate, setCelebrate] = useState(false)
-  useEffect(() => {
-    if (!m.done) return
-    setCelebrate(true)
-    const t = setTimeout(() => setCelebrate(false), 3800)
-    return () => clearTimeout(t)
-  }, [m.done])
-  const pct = Math.round((s.done.filter(Boolean).length / 4) * 100)
+/** Estado de la escena 3D para cada momento (reutiliza la oficina y los personajes). */
+function stateFor(step: number): SimState {
+  const base = { ...initial }
+  if (step === 0) return { ...base, scenario: 0, s1: 0 }
+  if (step === 1) return { ...base, scenario: 0, s1: 3, category: 'Acoso escolar' }
+  if (step === 2) return { ...base, scenario: 0, s1: 5, assigned: ['Psicorientador / psicólogo', 'Director de grupo'] }
+  if (step === 3) return { ...base, scenario: 2, status: 3 }
+  if (step === 4) return { ...base, scenario: 2, status: 4, alert: true, escalated: true }
+  return { ...base, scenario: 3, period: 'Mes 3' }
+}
+const noop = () => {}
+
+/** 08 · Recorrido de un caso por el sistema propuesto (historia animada, datos ficticios). */
+export default function Slide08({ step }: SlideProps) {
+  const b = BEATS[step]
+  const icons = [FolderOpen, Scale, Users, FileText, ArrowUpRight, CheckCircle2]
   return (
     <div className="relative h-full w-full">
-      {/* Barra superior tipo juego */}
-      <div className="absolute left-[50px] right-[50px] top-[34px] flex items-center justify-between">
-        <div className="flex items-center gap-5">
-          <motion.span className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-navy text-amber-ink shadow-[0_10px_0_#0B1E31]" initial={{ rotate: -30, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 11, delay: 0.3 }}>
-            <Gamepad2 size={38} />
-          </motion.span>
-          <div>
-            <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.24em] text-[#9A5E12]">08 · Simulador interactivo</p>
-            <p className="title-xl whitespace-nowrap text-[40px]">Convivencia 360 <span className="grad-text">· Case Simulator</span></p>
-          </div>
-          <div className="ml-4 flex items-center gap-3 rounded-full bg-white/80 px-4 py-2">
-            <div className="h-3 w-[90px] overflow-hidden rounded-full bg-navy/10"><motion.div className="h-full bg-gradient-to-r from-teal to-sage" animate={{ width: `${pct}%` }} /></div>
-            <span className="font-display text-[18px] font-extrabold text-navy">{pct}%</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          {TABS.map(({ t, Icon, c }, i) => {
-            const on = s.scenario === i
-            return (
-              <motion.button key={t} onClick={() => d({ t: 'scenario', v: i as 0 | 1 | 2 | 3 })} aria-pressed={on}
-                className="relative flex items-center gap-2 whitespace-nowrap rounded-[22px] px-4 py-3 font-display text-[18px] font-extrabold"
-                animate={{ backgroundColor: on ? c : 'rgba(255,255,255,.9)', color: on ? '#FFFFFF' : '#15324F', y: on ? -4 : 0 }}
-                style={{ boxShadow: on ? `0 8px 0 ${c}99` : '0 6px 0 #E3DACB' }} whileHover={{ y: -5 }} whileTap={{ y: 4 }}>
-                <Icon size={22} /> {i + 1}. {t}
-                {s.done[i] && <motion.span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-sage-ink text-white" initial={{ scale: 0 }} animate={{ scale: [0, 1.4, 1] }}><Check size={15} /></motion.span>}
-              </motion.button>
-            )
-          })}
-          <motion.button onClick={() => d({ t: 'reset' })} className="ml-1 grid h-14 w-14 place-items-center rounded-full bg-white text-navy shadow-[0_6px_0_#E3DACB]" whileHover={{ rotate: -120 }} aria-label="Reiniciar simulación" title="Reiniciar simulación">
-            <RotateCcw size={22} />
-          </motion.button>
-        </div>
+      {/* Escena 3D a sangre */}
+      <div className="absolute inset-0">
+        <Stage3D camera={[0, 3.6, 10]} fov={34} shadowScale={12}>
+          <group position={[step >= 5 ? 3.3 : step >= 3 ? 1.8 : 0.4, 0, 0]}>
+            <SimScene3D s={stateFor(step)} d={noop} />
+          </group>
+        </Stage3D>
       </div>
 
-      {/* Escena 3D + interfaz */}
-      <motion.div className="absolute bottom-[176px] left-[50px] top-[140px] w-[1250px] overflow-hidden rounded-[40px] shadow-[0_40px_90px_-40px_rgba(21,50,79,.55)]"
-        style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F3EEE4 100%)' }} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-        <div className="absolute inset-0">
-          <Stage3D camera={[0, 3.2, 8]} fov={36} shadowScale={12}>
-            <SimScene3D s={s} d={d} />
-          </Stage3D>
+      {/* Relato del momento */}
+      <div className="absolute left-[100px] top-[96px] z-30 w-[680px]">
+        <SlideHeader id={8} label="Recorrido de un caso" />
+        <div className="mt-6 flex gap-2">
+          {BEATS.map((x, i) => (
+            <motion.span key={x.k} className="h-2 rounded-full" animate={{ width: i === step ? 56 : 22, backgroundColor: i <= step ? x.c : 'rgba(21,50,79,.15)' }} transition={{ duration: 0.5 }} />
+          ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={s.scenario} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-            <Hud s={s} d={d} />
+          <motion.div key={step} className="float-card mt-6 px-9 py-8" initial={{ opacity: 0, x: -50, rotateY: 12 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} exit={{ opacity: 0, x: 30 }} transition={{ duration: 0.6, ease: EASE }} style={{ transformPerspective: 1200 }}>
+            <div className="flex items-center gap-4">
+              <motion.span className="grid h-16 w-16 place-items-center rounded-[20px] text-white" style={{ background: b.c }} initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.2 }}>
+                <b.Icon size={32} />
+              </motion.span>
+              <div>
+                <p className="font-grotesk text-[17px] font-bold uppercase tracking-[0.2em]" style={{ color: b.c }}>Paso {step + 1} · {b.k}</p>
+                <p className="font-grotesk text-[16px] text-muted">Módulo: {b.mod}</p>
+              </div>
+            </div>
+            <h2 className="title-xl mt-5 text-[50px] leading-[1.06]">{b.title}</h2>
+            <p className="mt-4 text-[25px] leading-[1.45] text-ink">{b.text}</p>
           </motion.div>
         </AnimatePresence>
-      </motion.div>
-
-      <motion.div className="absolute bottom-[40px] right-[50px] top-[140px] w-[540px]" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}>
-        <CasePanel s={s} />
-      </motion.div>
-      {/* Barra de misión: siempre dice qué hacer y permite hacerlo con un toque */}
-      <div className="absolute bottom-[44px] left-[50px] flex h-[118px] w-[1250px] items-center gap-6 rounded-[32px] px-7 text-white shadow-[0_30px_60px_-30px_rgba(21,50,79,.7)]"
-          style={{ background: m.done ? 'linear-gradient(100deg,#2B7F7C,#5DA687)' : 'linear-gradient(100deg,#15324F,#2A5DA8)' }}
-          >
-          <motion.span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-white/15" animate={{ scale: [1, 1.12, 1] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-            {m.done ? <PartyPopper size={32} /> : <Target size={32} />}
-          </motion.span>
-          <AnimatePresence mode="wait">
-            <motion.div key={m.text} className="min-w-0 flex-1" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}>
-              <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.2em] text-amber-ink">Misión · {m.step}</p>
-              <p className="font-display text-[27px] font-extrabold leading-tight">{m.text}</p>
-            </motion.div>
-          </AnimatePresence>
-          <motion.button onClick={m.run} className="flex shrink-0 items-center gap-3 rounded-full bg-amber px-7 py-4 font-display text-[22px] font-extrabold text-navy"
-            whileHover={{ y: -3, scale: 1.04 }} whileTap={{ y: 5 }}
-            animate={{ boxShadow: ['0 7px 0 #B97A1C, 0 0 0 0 rgba(233,162,59,.6)', '0 7px 0 #B97A1C, 0 0 0 18px rgba(233,162,59,0)'] }} transition={{ boxShadow: { repeat: Infinity, duration: 1.4 } }}>
-            {m.cta} <Play size={20} fill="currentColor" />
-          </motion.button>
       </div>
-      <p className="absolute bottom-[12px] left-[50px] font-grotesk text-[14px] text-muted">Simulación conceptual con datos ficticios. No reemplaza los protocolos institucionales ni constituye dictamen profesional.</p>
 
-      {/* Celebración final */}
-      <AnimatePresence>
-        {celebrate && (
-          <motion.div className="pointer-events-none absolute left-[50px] top-[140px] grid h-[764px] w-[1250px] place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            {Array.from({ length: 36 }, (_, i) => (
-              <motion.span key={i} className="absolute h-4 w-4 rounded-sm" style={{ background: ['#2A5DA8', '#2B7F7C', '#5DA687', '#E9A23B', '#E27D5F'][i % 5], left: '50%', top: '45%' }}
-                initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }} animate={{ x: Math.cos(i) * (300 + (i % 7) * 60), y: Math.sin(i * 1.7) * 300 + 200, opacity: 0, rotate: 360 * (i % 3 ? 1 : -1) }} transition={{ duration: 2.4, delay: (i % 6) * 0.05, ease: 'easeOut' }} />
-            ))}
-            <motion.div className="float-card px-12 py-9 text-center" initial={{ scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 12 }}>
-              <p className="font-display text-[48px] font-extrabold text-navy">¡Simulación completa!</p>
-              <p className="mt-2 text-[22px] text-ink">Reporte, intervención multiactor, seguimiento con alertas e indicadores.</p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Expediente que se va llenando: línea de tiempo inferior */}
+      <div className="absolute bottom-[70px] left-[100px] right-[100px] z-30 flex items-stretch gap-3">
+        <motion.div className="float-card flex shrink-0 flex-col justify-center px-6 py-3" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.2em] text-muted">Expediente</p>
+          <p className="font-display text-[24px] font-extrabold text-navy">{CASE.code}</p>
+        </motion.div>
+        <AnimatePresence initial={false}>
+          {BEATS.slice(0, step + 1).map((x, i) => {
+            const I = icons[i]
+            return (
+              <motion.div key={x.k} className="float-card flex w-[250px] gap-3 px-4 py-3" initial={{ opacity: 0, y: 40, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: i === step ? 1.04 : 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ type: 'spring', stiffness: 200, damping: 18 }}>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white" style={{ background: x.c }}><I size={18} /></span>
+                <div className="min-w-0">
+                  <p className="font-grotesk text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: x.c }}>{x.who}</p>
+                  <p className="text-[15px] leading-snug text-ink">{x.log}</p>
+                </div>
+              </motion.div>
+            )
+          })}
+        </AnimatePresence>
+      </div>
+      <p className="absolute bottom-[26px] left-[100px] font-grotesk text-[15px] text-muted">Caso ficticio con fines ilustrativos: muestra cómo se relacionan los módulos del alcance.</p>
     </div>
   )
 }

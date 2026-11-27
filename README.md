@@ -1,6 +1,6 @@
 # Convivencia 360 · Presentación interactiva
 
-Experiencia web de **15 escenas** con personajes ilustrados, motion design y un **simulador jugable** (escena 8) del anteproyecto *“Desarrollo de un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas”* (Universidad Católica de Pereira, octubre de 2026).
+Experiencia web de **14 escenas** con personajes 3D, motion design y un **recorrido animado de un caso** (escena 8) del anteproyecto *“Desarrollo de un sistema de información web para la gestión y seguimiento de casos de bienestar y convivencia estudiantil en instituciones educativas”* (Universidad Católica de Pereira, octubre de 2026).
 
 Autores: Sebastián Patiño, Kevin Quiroga y Sophia Vanegas.
 
@@ -47,7 +47,8 @@ src/
   data/                      guion, módulos del alcance, bibliografía
   hooks/                     navegación, escala del escenario, pantalla completa
   components/illustrations/  personajes, colegio, oficina y expediente (SVG animado)
-  simulator/                 simulador Convivencia 360: estado, escenarios y expediente (datos ficticios)
+  simulator/                 escena 3D y datos ficticios del recorrido de un caso
+  three/                     motor 3D: personajes, colegio, oficina y escenas (React Three Fiber)
   slides/Slide01…Slide15.tsx una escena por componente
   styles/index.css           tema (paleta y tipografías)
 ```
@@ -58,9 +59,9 @@ El escenario se diseña a 1920×1080 y se escala para mantener la proporción 16
 
 Configurado para Vercel (`vercel.json`): `npm run build`, salida en `dist/`.
 
-## Simulador (escena 8)
+## Recorrido de un caso (escena 8)
 
-Cuatro escenarios jugables sin backend: reporte de convivencia, intervención por roles, seguimiento con alertas y escalamiento, y panel de indicadores. Todos los datos son ficticios y demostrativos; el simulador ilustra el flujo propuesto y no constituye un procedimiento normativo ni un dictamen profesional.
+Historia animada en 3D, en seis pasos, de un caso ficticio que atraviesa los módulos del alcance: reporte, clasificación normativa, asignación de responsables, seguimiento, alerta y escalamiento, cierre e indicadores. Los datos son ficticios e ilustrativos.
 
 ## Nota de contenido
 

@@ -11,7 +11,7 @@ export interface SlideMeta {
   accent: string
 }
 
-/** Guion: 14 escenas en el orden del documento, con el simulador como escena 8. */
+/** Guion: 14 escenas en el orden del documento, con el recorrido de un caso como escena 8. */
 export const SLIDES: SlideMeta[] = [
   { id: 1, title: 'Convivencia 360', section: 'Portada', steps: 1, transition: 'camera', accent: '#22706D' },
   { id: 2, title: 'Descripción del problema', section: 'Problema', steps: 3, transition: 'pan', accent: '#B4533A' },
@@ -20,7 +20,7 @@ export const SLIDES: SlideMeta[] = [
   { id: 5, title: 'Objetivos', section: 'Objetivos', steps: 6, transition: 'camera', accent: '#22706D' },
   { id: 6, title: 'Alcance: seis módulos', section: 'Alcance', steps: 1, transition: 'iris', accent: '#2A5DA8' },
   { id: 7, title: 'Roles y flujo de atención', section: 'Alcance', steps: 2, transition: 'pan', accent: '#3A7D61' },
-  { id: 8, title: 'Simulador Convivencia 360', section: 'Simulador', steps: 1, transition: 'iris', accent: '#9A5E12' },
+  { id: 8, title: 'Recorrido de un caso', section: 'Alcance', steps: 6, transition: 'iris', accent: '#2A5DA8' },
   { id: 9, title: 'Metodología', section: 'Metodología', steps: 3, transition: 'depth', accent: '#22706D' },
   { id: 10, title: 'Estado del arte', section: 'Estado del arte', steps: 4, transition: 'rise', accent: '#2A5DA8' },
   { id: 11, title: 'Arquitectura y tecnologías', section: 'Marco teórico', steps: 4, transition: 'camera', accent: '#3A7D61' },
