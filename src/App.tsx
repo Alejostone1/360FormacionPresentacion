@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Atmosphere } from './components/animations/Atmosphere'
 import { Controls } from './components/navigation/Controls'
 import { SlideTransition } from './components/transitions/SlideTransition'
@@ -7,7 +7,7 @@ import { SLIDES, TOTAL } from './data/slides'
 import { useFullscreen } from './hooks/useFullscreen'
 import { useNavigation } from './hooks/useNavigation'
 import { STAGE_H, STAGE_W, useStageScale } from './hooks/useStageScale'
-import { SLIDE_COMPONENTS } from './slides'
+import { preload3D, SLIDE_COMPONENTS } from './slides'
 
 export default function App() {
   const { index, step, dir, next, prev, goTo, nextSlide, prevSlide, setStep } = useNavigation()
@@ -35,11 +35,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [next, prev, nextSlide, prevSlide, goTo, toggle, menuOpen])
 
+  useEffect(() => { const t = setTimeout(preload3D, 1500); return () => clearTimeout(t) }, [])
+
   const Slide = SLIDE_COMPONENTS[index]
   const meta = SLIDES[index]
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <main className="relative h-full w-full overflow-clip bg-ivory select-none"
         onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
         onTouchEnd={(e) => {
@@ -52,7 +54,7 @@ export default function App() {
         <div className="absolute left-1/2 top-1/2" style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}>
           <AnimatePresence custom={dir} initial={false}>
             <SlideTransition key={meta.id} kind={meta.transition} dir={dir}>
-              <Slide step={step} setStep={setStep} />
+              <Suspense fallback={<div className="grid h-full place-items-center font-grotesk text-[18px] text-muted">Cargando escena…</div>}><Slide step={step} setStep={setStep} /></Suspense>
             </SlideTransition>
           </AnimatePresence>
         </div>

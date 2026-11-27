@@ -34,12 +34,12 @@ export default function Slide09({ step }: SlideProps) {
             initial={{ scale: 0, opacity: 0 }} animate={{ scale: hov === i ? 1.12 : 1, opacity: 1, y: hov === i ? -10 : [0, -8, 0] }}
             transition={{ scale: { delay: hov === null ? 0.5 + i * 0.18 : 0, type: 'spring', stiffness: 140, damping: 13 }, y: hov === i ? { duration: 0.3 } : { duration: 5 + i, repeat: Infinity, ease: 'easeInOut' } }}>
             <div className="px-8">
-              <p className="font-grotesk text-[13px] font-bold uppercase tracking-[0.22em]" style={{ color: d.c }}>{d.k}</p>
+              <p className="font-grotesk text-[16px] font-bold uppercase tracking-[0.22em]" style={{ color: d.c }}>{d.k}</p>
               <p className="font-display text-[33px] font-extrabold leading-tight text-navy">{d.v}</p>
               <AnimatePresence>
                 {hov === i ? (
-                  <motion.p className="mt-1 text-[14px] leading-snug text-ink" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>{d.d}</motion.p>
-                ) : i === 3 ? <p className="text-[14px] text-muted">+ exploratorio y descriptivo</p> : null}
+                  <motion.p className="mt-1 text-[17px] leading-snug text-ink" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>{d.d}</motion.p>
+                ) : i === 3 ? <p className="text-[17px] text-muted">+ exploratorio y descriptivo</p> : null}
               </AnimatePresence>
             </div>
           </motion.button>
@@ -71,7 +71,7 @@ export default function Slide09({ step }: SlideProps) {
             </div>
             <div>
               <p className="font-display text-[30px] font-extrabold" style={{ color: f.c }}>{f.t}</p>
-              <p className="text-[16px] leading-snug text-ink">{f.items.join(' · ')}</p>
+              <p className="text-[19px] leading-snug text-ink">{f.items.join(' · ')}</p>
             </div>
           </motion.div>
         ))}
@@ -82,7 +82,7 @@ export default function Slide09({ step }: SlideProps) {
             <span className="organic grid h-[150px] w-[150px] place-items-center text-white" style={{ background: 'radial-gradient(circle at 30% 25%, #3D78C4, #15324F)' }}><Laptop size={58} /></span>
             <div className="w-[300px]">
               <p className="font-display text-[28px] font-extrabold leading-tight text-navy">Desarrollo del sistema</p>
-              <p className="mt-1 text-[16px] leading-snug text-ink">Necesidades funcionales y criterios de mejora que orientan el diseño.</p>
+              <p className="mt-1 text-[19px] leading-snug text-ink">Necesidades funcionales y criterios de mejora que orientan el diseño.</p>
             </div>
           </motion.div>
         )}

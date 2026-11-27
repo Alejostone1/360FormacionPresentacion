@@ -1,4 +1,4 @@
-import { animate, useReducedMotion } from 'motion/react'
+import { animate } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
 const fmt = (n: number, decimals: number) =>
@@ -8,7 +8,7 @@ const fmt = (n: number, decimals: number) =>
 export function CountUp({ to, delay = 0, duration = 2, decimals = 0, prefix = '', suffix = '', className = '' }:
   { to: number; delay?: number; duration?: number; decimals?: number; prefix?: string; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = false
   useEffect(() => {
     const el = ref.current
     if (!el) return

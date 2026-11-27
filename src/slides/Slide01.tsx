@@ -41,7 +41,7 @@ export default function Slide01(_: SlideProps) {
         </Rise>
         <Rise delay={2} className="mt-10">
           <p className="flex gap-10 font-display text-[26px] font-bold text-navy"><span>Sebastián Patiño</span><span>Kevin Quiroga</span><span>Sophia Vanegas</span></p>
-          <p className="mt-2 text-[20px] text-muted">Ingeniería en Sistemas y Telecomunicaciones · Pereira, octubre de 2026</p>
+          <p className="mt-2 text-[23px] text-muted">Ingeniería en Sistemas y Telecomunicaciones · Pereira, octubre de 2026</p>
         </Rise>
       </div>
 
@@ -84,7 +84,7 @@ export default function Slide01(_: SlideProps) {
             transition={{ opacity: { delay: 1.8 + i * 0.15 }, scale: { delay: 1.8 + i * 0.15, type: 'spring', stiffness: 160, damping: 13 }, y: { delay: 3 + i * 0.3, duration: 4.5, repeat: Infinity, ease: 'easeInOut' } }}
             whileHover={{ scale: 1.08 }}>
             <span className="grid h-11 w-11 place-items-center rounded-full text-white" style={{ background: c }}><Icon size={20} /></span>
-            <span className="font-display text-[19px] font-bold text-navy">{t}</span>
+            <span className="font-display text-[22px] font-bold text-navy">{t}</span>
           </motion.div>
         )
       })}

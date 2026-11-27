@@ -42,15 +42,15 @@ export default function Slide11({ step }: SlideProps) {
               initial={{ opacity: 0, y: up ? -30 : 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.15, duration: 0.7, ease: EASE }}>
               {!up && <motion.span className="mb-2 h-5 w-5 rounded-full" animate={{ backgroundColor: on ? '#2A5DA8' : '#C9D2DC', scale: on ? 1.4 : 1 }} />}
               <span className={`rounded-[22px] px-4 py-2.5 transition ${on ? 'bg-blue text-white shadow-[0_18px_40px_-16px_rgba(42,93,168,.7)]' : 'bg-white/85 text-navy'}`}>
-                <span className="block font-display text-[16px] font-extrabold leading-tight">{it.a}</span>
-                <span className="block text-[14px] leading-tight opacity-85">{it.t}</span>
+                <span className="block font-display text-[19px] font-extrabold leading-tight">{it.a}</span>
+                <span className="block text-[17px] leading-tight opacity-85">{it.t}</span>
               </span>
               {up && <motion.span className="mt-2 h-5 w-5 rounded-full" animate={{ backgroundColor: on ? '#2A5DA8' : '#C9D2DC', scale: on ? 1.4 : 1 }} />}
             </motion.button>
           )
         })}
         <AnimatePresence mode="wait">
-          <motion.p key={sel} className="absolute left-1/2 top-[630px] w-[1300px] -translate-x-1/2 text-center text-[20px] leading-snug text-ink"
+          <motion.p key={sel} className="absolute left-1/2 top-[630px] w-[1300px] -translate-x-1/2 text-center text-[23px] leading-snug text-ink"
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <b className="text-blue">{ITEMS[sel].a}:</b> {ITEMS[sel].d}
           </motion.p>
@@ -58,7 +58,7 @@ export default function Slide11({ step }: SlideProps) {
 
         <AnimatePresence>
           {step >= 1 && (
-            <motion.div className="absolute left-[110px] top-[690px] flex w-[1700px] items-start justify-between" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }}>
+            <motion.div className="absolute left-[110px] top-[740px] flex w-[1700px] items-start justify-between" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }}>
               <div className="flex items-center gap-5">
                 {([[50, '+50 %', 'casos efectivamente atendidos', '#2B7F7C'], [40.42, '40,42 %', 'optimización del tiempo de gestión', '#2A5DA8']] as const).map(([v, l, t, c], i) => (
                   <div key={i} className="flex flex-col items-center">
@@ -67,18 +67,18 @@ export default function Slide11({ step }: SlideProps) {
                         <circle cx="50" cy="50" r="40" fill="none" stroke="#15324F" strokeOpacity=".07" strokeWidth="12" />
                         <motion.circle cx="50" cy="50" r="40" fill="none" stroke={c} strokeWidth="12" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: v / 100 }} transition={{ delay: 0.4 + i * 0.3, duration: 1.4 }} />
                       </svg>
-                      <p className="absolute inset-0 grid place-items-center font-display text-[21px] font-extrabold text-navy">{l}</p>
+                      <p className="absolute inset-0 grid place-items-center font-display text-[23px] font-extrabold text-navy">{l}</p>
                     </div>
-                    <p className="mt-2 w-[160px] text-center text-[14px] leading-tight text-ink">{t}</p>
+                    <p className="mt-2 w-[160px] text-center text-[17px] leading-tight text-ink">{t}</p>
                   </div>
                 ))}
                 <SourceNote className="w-[120px]">Terán-Tejada et al. (2023)</SourceNote>
               </div>
               <div className="w-[470px]">
-                <p className="font-display text-[20px] font-extrabold text-navy">Tiempo de procesamiento</p>
+                <p className="font-display text-[23px] font-extrabold text-navy">Tiempo de procesamiento</p>
                 <div className="mt-3 space-y-3">
-                  <div className="flex items-center gap-3"><div className="h-6 flex-1 rounded-full bg-coral/70" /><span className="w-[110px] shrink-0 font-display text-[17px] font-extrabold text-coral">2–3 días</span></div>
-                  <div className="flex items-center gap-3"><div className="flex-1"><motion.div className="h-6 rounded-full bg-sage" initial={{ width: '100%' }} animate={{ width: '8%' }} transition={{ delay: 0.8, duration: 1.8, ease: EASE }} /></div><span className="w-[110px] shrink-0 font-display text-[17px] font-extrabold text-sage">3–5 horas</span></div>
+                  <div className="flex items-center gap-3"><div className="h-6 flex-1 rounded-full bg-coral/70" /><span className="w-[110px] shrink-0 font-display text-[20px] font-extrabold text-coral">2–3 días</span></div>
+                  <div className="flex items-center gap-3"><div className="flex-1"><motion.div className="h-6 rounded-full bg-sage" initial={{ width: '100%' }} animate={{ width: '8%' }} transition={{ delay: 0.8, duration: 1.8, ease: EASE }} /></div><span className="w-[110px] shrink-0 font-display text-[20px] font-extrabold text-sage">3–5 horas</span></div>
                 </div>
                 <SourceNote className="mt-2">Yulianto y Khoirunnisya (2026)</SourceNote>
               </div>
@@ -90,7 +90,7 @@ export default function Slide11({ step }: SlideProps) {
                   </svg>
                   <p className="absolute inset-0 grid place-items-center font-display text-[25px] font-extrabold text-navy"><span><CountUp to={87.7} decimals={1} delay={1} />%</span></p>
                 </div>
-                <div className="w-[170px]"><p className="text-[16px] leading-tight text-ink">viabilidad técnica y operativa</p><SourceNote className="mt-1">Astuti et al. (2026)</SourceNote></div>
+                <div className="w-[170px]"><p className="text-[19px] leading-tight text-ink">viabilidad técnica y operativa</p><SourceNote className="mt-1">Astuti et al. (2026)</SourceNote></div>
               </div>
             </motion.div>
           )}

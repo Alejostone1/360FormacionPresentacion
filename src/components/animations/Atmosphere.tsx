@@ -40,7 +40,7 @@ function Dust() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext('2d')!
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = false
     let w = 0, h = 0, raf = 0
     const m = { x: 0.5, y: 0.5 }
     const P = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.00025 + 0.00006, a: Math.random() * 6, c: Math.random() > 0.5 ? '42,93,168' : '43,127,124' }))

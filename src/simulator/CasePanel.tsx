@@ -26,7 +26,7 @@ export function CasePanel({ s }: { s: SimState }) {
           <CaseFolder size={74} tone={st === 5 ? '#5DA687' : s.alert ? '#E9A23B' : '#2B7F7C'} />
         </motion.div>
         <div>
-          <p className="font-grotesk text-[12px] font-bold uppercase tracking-[0.22em] text-muted">Expediente digital</p>
+          <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.22em] text-muted">Expediente digital</p>
           <p className="font-display text-[26px] font-extrabold text-navy">{CASE.code}</p>
           <motion.span key={st} className="mt-1 inline-block rounded-full px-3 py-1 font-display text-[13px] font-extrabold text-white"
             style={{ background: st === 5 ? '#5DA687' : st === 4 ? '#E27D5F' : '#2A5DA8' }} initial={{ scale: 0.6 }} animate={{ scale: 1 }}>
@@ -34,16 +34,16 @@ export function CasePanel({ s }: { s: SimState }) {
           </motion.span>
         </div>
         <div className="ml-auto text-right">
-          <p className="font-grotesk text-[12px] uppercase tracking-[0.2em] text-muted">Día</p>
+          <p className="font-grotesk text-[14px] uppercase tracking-[0.2em] text-muted">Día</p>
           <p className="font-display text-[34px] font-extrabold tabular text-navy">{s.day}</p>
         </div>
       </div>
       <div className="mt-4 h-2 rounded-full bg-navy/5">
         <motion.div className="h-full rounded-full bg-gradient-to-r from-blue via-teal to-sage" animate={{ width: `${s.events.length ? ((Math.min(st, 5) + 1) / 6) * 100 : 0}%` }} transition={{ duration: 0.7 }} />
       </div>
-      <p className="mt-5 font-grotesk text-[12px] font-bold uppercase tracking-[0.22em] text-muted">Línea de tiempo del caso</p>
+      <p className="mt-5 font-grotesk text-[14px] font-bold uppercase tracking-[0.22em] text-muted">Línea de tiempo del caso</p>
       <div ref={list} className="relative mt-3 flex-1 space-y-2.5 overflow-y-auto pr-2">
-        {!s.events.length && <p className="mt-6 text-center text-[16px] text-muted">El expediente se crea cuando se recibe el reporte.</p>}
+        {!s.events.length && <p className="mt-6 text-center text-[19px] text-muted">El expediente se crea cuando se recibe el reporte.</p>}
         <AnimatePresence initial={false}>
           {s.events.map((e) => {
             const k = KIND[e.kind]
@@ -52,8 +52,8 @@ export function CasePanel({ s }: { s: SimState }) {
                 initial={{ opacity: 0, x: 40, scale: 0.9 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 20 }}>
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white" style={{ color: k.c }}><k.Icon size={16} /></span>
                 <div className="min-w-0">
-                  <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: k.c }}>Día {e.day} · {e.who}</p>
-                  <p className="text-[15px] leading-snug text-ink">{e.text}</p>
+                  <p className="font-grotesk text-[13px] font-bold uppercase tracking-[0.16em]" style={{ color: k.c }}>Día {e.day} · {e.who}</p>
+                  <p className="text-[18px] leading-snug text-ink">{e.text}</p>
                 </div>
               </motion.div>
             )

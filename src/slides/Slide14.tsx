@@ -39,7 +39,7 @@ export default function Slide14({ step }: SlideProps) {
           <SlideHeader id={14} label="Aspectos administrativos" />
           <MaskText text="Equipo, costos y cronograma" stagger={0.06} delay={0.3} className="title-xl mt-5 text-[56px]" />
         </div>
-        <p className="pb-2 text-right text-[18px] text-muted">Estudiantes de Ingeniería en Sistemas y Telecomunicaciones<br />Universidad Católica de Pereira</p>
+        <p className="pb-2 text-right text-[21px] text-muted">Estudiantes de Ingeniería en Sistemas y Telecomunicaciones<br />Universidad Católica de Pereira</p>
       </div>
 
       {/* Equipo */}
@@ -50,14 +50,14 @@ export default function Slide14({ step }: SlideProps) {
               animate={{ rotate: [0, 6, 0, -6, 0] }} transition={{ duration: 10, repeat: Infinity }}>{p.i}</motion.span>
             <div>
               <p className="font-display text-[26px] font-extrabold leading-tight text-navy">{p.n}</p>
-              <p className="mt-1 text-[16px] leading-snug text-ink">{p.r}</p>
+              <p className="mt-1 text-[19px] leading-snug text-ink">{p.r}</p>
             </div>
           </motion.div>
         ))}
         <motion.div className="ml-auto w-[330px] rounded-[30px] bg-mint/80 px-6 py-4" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 }}>
           <p className="font-grotesk text-[12px] font-bold uppercase tracking-[0.2em] text-teal">Acompañamiento institucional</p>
-          <p className="mt-1 font-display text-[21px] font-extrabold text-navy">Elder Vanegas Marín</p>
-          <p className="text-[14px] leading-snug text-ink">Coordinador de convivencia, Institución Educativa Boyacá</p>
+          <p className="mt-1 font-display text-[23px] font-extrabold text-navy">Elder Vanegas Marín</p>
+          <p className="text-[17px] leading-snug text-ink">Coordinador de convivencia, Institución Educativa Boyacá</p>
         </motion.div>
       </div>
 
@@ -78,13 +78,13 @@ export default function Slide14({ step }: SlideProps) {
                 <div>
                   <p className="font-grotesk text-[12px] font-bold uppercase tracking-[0.2em] text-muted">{hc === null ? 'Total estimado' : COSTS[hc].r}</p>
                   <p className="font-display text-[40px] font-extrabold leading-none text-navy">{hc === null ? <CountUp to={TOTAL} prefix="$" delay={0.4} duration={1.8} /> : money(COSTS[hc].v)}</p>
-                  <p className="mt-1 text-[13px] text-muted">COP · subtotal $950.000</p>
+                  <p className="mt-1 text-[16px] text-muted">COP · subtotal $950.000</p>
                 </div>
               </div>
             </div>
             <ul className="space-y-1.5">
               {COSTS.map((c, i) => (
-                <motion.li key={c.r} className={`flex items-center gap-3 rounded-full px-3 py-1 text-[16px] transition ${hc === i ? 'bg-white' : ''}`} onMouseEnter={() => setHc(i)} onMouseLeave={() => setHc(null)}
+                <motion.li key={c.r} className={`flex items-center gap-3 rounded-full px-3 py-1 text-[19px] transition ${hc === i ? 'bg-white' : ''}`} onMouseEnter={() => setHc(i)} onMouseLeave={() => setHc(null)}
                   initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.08 }}>
                   <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: c.c }} />
                   <span className="text-ink">{c.r}</span><b className="ml-auto pl-4 font-display tabular text-navy">{money(c.v)}</b>
@@ -99,7 +99,7 @@ export default function Slide14({ step }: SlideProps) {
       <AnimatePresence>
         {step >= 2 && (
           <motion.div className="absolute left-[960px] top-[500px] w-[860px]" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: EASE }}>
-            <div className="grid grid-cols-6 pl-[10px]">{[1, 2, 3, 4, 5, 6].map((m) => <span key={m} className="text-center font-grotesk text-[14px] font-bold uppercase tracking-[0.12em] text-muted">Mes {m}</span>)}</div>
+            <div className="grid grid-cols-6 pl-[10px]">{[1, 2, 3, 4, 5, 6].map((m) => <span key={m} className="text-center font-grotesk text-[17px] font-bold uppercase tracking-[0.12em] text-muted">Mes {m}</span>)}</div>
             <div className="relative mt-3 space-y-4">
               <div aria-hidden className="absolute inset-0 grid grid-cols-6">{[0, 1, 2, 3, 4, 5].map((k) => <span key={k} className={k % 2 ? 'bg-white/30' : ''} />)}</div>
               {GANTT.map((g, i) => (
@@ -108,9 +108,9 @@ export default function Slide14({ step }: SlideProps) {
                     style={{ left: `${(g.s / 6) * 100}%`, background: g.c, minWidth: 0 }}
                     initial={{ width: 0, opacity: 0 }} animate={{ width: `${((g.e - g.s) / 6) * 100}%`, opacity: 1 }}
                     transition={{ delay: 0.3 + i * 0.25, duration: 0.8, ease: EASE }} whileHover={{ scale: 1.03 }}>
-                    <span className="whitespace-nowrap font-display text-[15px] font-extrabold">{g.e - g.s > 1 ? `Meses ${g.s + 1}–${g.e}` : `Mes ${g.e}`}</span>
+                    <span className="whitespace-nowrap font-display text-[18px] font-extrabold">{g.e - g.s > 1 ? `Meses ${g.s + 1}–${g.e}` : `Mes ${g.e}`}</span>
                   </motion.div>
-                  <motion.p className="absolute top-1/2 -translate-y-1/2 text-[15px] font-semibold leading-tight text-navy" style={g.s < 3 ? { left: `calc(${(g.e / 6) * 100}% + 40px)`, width: 330 } : { right: `calc(${((6 - g.s) / 6) * 100}% + 16px)`, width: 330, textAlign: 'right' }}
+                  <motion.p className="absolute top-1/2 -translate-y-1/2 text-[18px] font-semibold leading-tight text-navy" style={g.s < 3 ? { left: `calc(${(g.e / 6) * 100}% + 40px)`, width: 330 } : { right: `calc(${((6 - g.s) / 6) * 100}% + 16px)`, width: 330, textAlign: 'right' }}
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 + i * 0.25 }}>{g.t}</motion.p>
                 </div>
               ))}

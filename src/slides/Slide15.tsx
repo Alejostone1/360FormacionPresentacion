@@ -56,12 +56,12 @@ export default function Slide15(_: SlideProps) {
       <Rise delay={3.6} className="absolute bottom-[90px] left-[110px] right-[110px] flex items-end justify-between gap-10">
         <div>
           <p className="title-xl text-[36px]">¡Gracias!</p>
-          <p className="text-[16px] text-muted">Sebastián Patiño · Kevin Quiroga · Sophia Vanegas · UCP 2026</p>
+          <p className="text-[19px] text-muted">Sebastián Patiño · Kevin Quiroga · Sophia Vanegas · UCP 2026</p>
         </div>
         <div className="flex max-w-[1000px] flex-wrap justify-end gap-x-4 gap-y-1">
-          {picked.map((r) => <span key={r.short} className="text-[13px] text-muted">{r.short}</span>)}
+          {picked.map((r) => <span key={r.short} className="text-[16px] text-muted">{r.short}</span>)}
         </div>
-        <button type="button" onClick={() => setOpen(true)} className="chip flex shrink-0 items-center gap-2 px-5 py-3 font-display text-[16px] font-extrabold text-navy hover:text-teal"><BookOpen size={18} /> Referencias</button>
+        <button type="button" onClick={() => setOpen(true)} className="chip flex shrink-0 items-center gap-2 px-5 py-3 font-display text-[19px] font-extrabold text-navy hover:text-teal"><BookOpen size={18} /> Referencias</button>
       </Rise>
 
       <AnimatePresence>
@@ -73,7 +73,7 @@ export default function Slide15(_: SlideProps) {
               <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar bibliografía" className="chip grid h-12 w-12 place-items-center"><X size={22} /></button>
             </div>
             <ol className="mt-7 grid grid-flow-col grid-cols-2 grid-rows-[repeat(11,auto)] gap-x-14">
-              {REFERENCES.map((r) => <li key={r.short} className="mb-2.5 pl-6 -indent-6 text-[15px] leading-snug text-ink">{r.full}</li>)}
+              {REFERENCES.map((r) => <li key={r.short} className="mb-2.5 pl-6 -indent-6 text-[18px] leading-snug text-ink">{r.full}</li>)}
             </ol>
           </motion.div>
         )}

@@ -1,89 +1,112 @@
+import { Html, RoundedBox } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
 import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, MousePointerClick } from 'lucide-react'
-import { useState } from 'react'
-import { EASE, MaskText, Rise } from '../components/animations/Reveal'
-import { CaseFolder } from '../components/illustrations/School'
+import { useRef, useState } from 'react'
+import * as THREE from 'three'
+import { EASE, MaskText } from '../components/animations/Reveal'
 import { SlideHeader, type SlideProps } from '../components/ui/SlideHeader'
 import { MODULES } from '../data/modules'
+import { Folder3D } from '../three/Props3D'
+import { CameraRig, Ground, Stage3D } from '../three/Stage3D'
 
-const CX = 690, CY = 620, RX = 470, RY = 270
 const COLORS = ['#2A5DA8', '#2B7F7C', '#5DA687', '#E9A23B', '#7C6BC4', '#E27D5F']
-const pos = (i: number) => {
-  const a = (i / MODULES.length) * Math.PI * 2 - Math.PI / 2
-  return { x: CX + Math.cos(a) * RX, y: CY + Math.sin(a) * RY, depth: (Math.sin(a) + 1) / 2 }
+const R = 3.3
+
+/** Plataforma 3D: núcleo con el expediente y seis módulos-isla conectados por puentes de luz. */
+function Platform({ sel, onSel }: { sel: number; onSel: (i: number) => void }) {
+  const ring = useRef<THREE.Group>(null!)
+  const rot = useRef(0)
+  useFrame((_, dt) => {
+    const target = -(sel / MODULES.length) * Math.PI * 2
+    let diff = target - rot.current
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff))
+    rot.current += diff * Math.min(1, dt * 2.5)
+    ring.current.rotation.y = rot.current
+  })
+  return (
+    <group>
+      <mesh position={[0, 0.25, 0]} castShadow receiveShadow><cylinderGeometry args={[1.25, 1.4, 0.5, 6]} /><meshStandardMaterial color="#FFFFFF" roughness={0.4} /></mesh>
+      <mesh position={[0, 0.52, 0]}><cylinderGeometry args={[1.05, 1.05, 0.04, 6]} /><meshStandardMaterial color="#DEE8F5" /></mesh>
+      <Folder3D position={[0, 1.55, 0]} scale={1.3} glow />
+      <group ref={ring}>
+        {MODULES.map((m, i) => {
+          const a = (i / MODULES.length) * Math.PI * 2
+          const x = Math.sin(a) * R, z = Math.cos(a) * R
+          const on = sel === i
+          return (
+            <group key={m.name}>
+              <mesh position={[x / 2, 0.08, z / 2]} rotation={[0, a, 0]}>
+                <boxGeometry args={[0.12, 0.06, R - 2.2]} />
+                <meshStandardMaterial color={COLORS[i]} emissive={COLORS[i]} emissiveIntensity={on ? 0.8 : 0.1} />
+              </mesh>
+              <Island x={x} z={z} color={COLORS[i]} on={on} onClick={() => onSel(i)} />
+              <Html position={[x, on ? 1.5 : 1.6, z + (on ? 0.4 : 0)]} center zIndexRange={[20, 0]}>
+                <button type="button" onClick={() => onSel(i)} className={`whitespace-nowrap rounded-full px-5 py-2 font-display text-[19px] font-extrabold shadow-[0_12px_28px_-12px_rgba(21,50,79,.55)] transition ${on ? 'scale-110 text-white' : 'bg-white/90 text-navy'}`} style={{ background: on ? COLORS[i] : undefined }}>
+                  {m.n} · {m.name}
+                </button>
+              </Html>
+            </group>
+          )
+        })}
+      </group>
+    </group>
+  )
 }
 
-/** 06 · Alcance: seis módulos orbitando una plataforma centralizada (selección por clic). */
+function Island({ x, z, color, on, onClick }: { x: number; z: number; color: string; on: boolean; onClick: () => void }) {
+  const g = useRef<THREE.Group>(null!)
+  useFrame(({ clock }, dt) => {
+    g.current.position.y = THREE.MathUtils.lerp(g.current.position.y, on ? 0.55 : 0.15, 0.08) + Math.sin(clock.elapsedTime * 1.5 + x) * 0.004
+    if (on) g.current.rotation.y += dt * 0.8
+  })
+  return (
+    <group ref={g} position={[x, 0.15, z]} onClick={(e) => { e.stopPropagation(); onClick() }}
+      onPointerOver={() => { document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = '' }}>
+      <RoundedBox args={[1.25, 0.32, 1.25]} radius={0.12} castShadow><meshStandardMaterial color={color} roughness={0.35} /></RoundedBox>
+      <RoundedBox args={[0.8, 0.5, 0.8]} radius={0.12} position={[0, 0.35, 0]} castShadow><meshStandardMaterial color="#FFFFFF" roughness={0.3} /></RoundedBox>
+      <mesh position={[0, 0.66, 0]}><sphereGeometry args={[0.16, 20, 20]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={on ? 0.6 : 0.15} /></mesh>
+    </group>
+  )
+}
+
+/** 06 · Alcance funcional en 3D: seleccione un módulo y la plataforma gira hacia él. */
 export default function Slide06(_: SlideProps) {
   const [sel, setSel] = useState(0)
   const m = MODULES[sel]
   return (
     <div className="relative h-full w-full">
-      <div className="absolute left-[110px] top-[110px] w-[900px]">
+      <div className="absolute inset-y-0 left-0 w-[1220px]">
+        <Stage3D camera={[0, 9, 16]} fov={34}>
+          <CameraRig pos={[0, 8.2, 14.8]} look={[0, 1.3, 0.4]} />
+          <Ground r={5.2} />
+          <Platform sel={sel} onSel={setSel} />
+        </Stage3D>
+      </div>
+      <div className="pointer-events-none absolute left-[110px] top-[100px]">
         <SlideHeader id={6} label="Alcance funcional" />
-        <MaskText text="Seis módulos, una plataforma" stagger={0.06} delay={0.3} highlight={[3, 4]} className="title-xl mt-6 text-[68px]" />
+        <MaskText text="Seis módulos, una plataforma" stagger={0.06} delay={0.3} highlight={[3, 4]} className="title-xl mt-5 text-[70px]" />
+        <motion.p className="mt-2 flex items-center gap-2 font-grotesk text-[17px] uppercase tracking-[0.2em] text-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}><MousePointerClick size={18} className="text-teal" /> Toque un módulo</motion.p>
       </div>
 
-      <svg viewBox="0 0 1920 1080" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-        <motion.ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#15324F" strokeOpacity=".12" strokeWidth="2" strokeDasharray="3 10"
-          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4, duration: 2, ease: EASE }} />
-        <ellipse cx={CX} cy={CY} rx={RX - 150} ry={RY - 90} fill="#FFFFFF" opacity=".35" />
-        {MODULES.map((_, i) => {
-          const p = pos(i)
-          return <motion.line key={i} x1={CX} y1={CY} x2={p.x} y2={p.y} stroke={COLORS[i]} strokeWidth={sel === i ? 3 : 1.5} strokeOpacity={sel === i ? 0.8 : 0.25}
-            className={sel === i ? 'flow-dash' : undefined} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1 + i * 0.1 }} />
-        })}
-      </svg>
-
-      {/* Núcleo: expediente digital */}
-      <motion.div className="absolute grid place-items-center" style={{ left: CX - 120, top: CY - 120, width: 240, height: 240 }}
-        initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.5, type: 'spring', stiffness: 90, damping: 12 }}>
-        <div className="absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle at 32% 28%, #FFFFFF, #DEE8F5 55%, #B9CDE6)', boxShadow: '0 40px 80px -30px rgba(21,50,79,.55), inset -14px -18px 40px rgba(42,93,168,.18)' }} />
-        <svg className="pulse-ring absolute inset-0 h-full w-full" viewBox="0 0 240 240" aria-hidden><circle cx="120" cy="120" r="118" fill="none" stroke="#2A5DA8" strokeOpacity=".4" /></svg>
-        <div className="relative flex flex-col items-center">
-          <div className="float-y"><CaseFolder size={96} /></div>
-          <p className="mt-1 font-display text-[18px] font-extrabold text-navy">Plataforma centralizada</p>
-        </div>
-      </motion.div>
-
-      {MODULES.map(({ name, Icon, n }, i) => {
-        const p = pos(i), on = sel === i
-        const size = 108 + p.depth * 34
-        return (
-          <motion.button key={name} type="button" onClick={() => setSel(i)} onFocus={() => setSel(i)} aria-pressed={on} aria-label={`Módulo ${n}: ${name}`}
-            className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center" style={{ left: p.x, top: p.y, zIndex: Math.round(p.depth * 10) }}
-            initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-            transition={{ opacity: { delay: 1.2 + i * 0.13 }, scale: { delay: 1.2 + i * 0.13, type: 'spring', stiffness: 140, damping: 12 }, y: { delay: 2.5 + i * 0.4, duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-            whileHover={{ scale: 1.1 }}>
-            <motion.span className="grid place-items-center rounded-full text-white" style={{ width: size, height: size, background: `radial-gradient(circle at 32% 28%, ${COLORS[i]}AA, ${COLORS[i]} 65%)` }}
-              animate={{ boxShadow: on ? `0 0 0 12px ${COLORS[i]}30, 0 30px 50px -20px ${COLORS[i]}` : `0 26px 40px -24px ${COLORS[i]}` }}>
-              <Icon size={size * 0.36} strokeWidth={1.6} />
-            </motion.span>
-            <span className="mt-2 w-[220px] text-center font-display text-[18px] font-extrabold leading-tight text-navy">{name}</span>
-          </motion.button>
-        )
-      })}
-
-      {/* Panel desplegable */}
-      <div className="absolute left-[1270px] top-[230px] w-[560px]">
-        <Rise delay={1.8} className="mb-4 flex items-center gap-2 font-grotesk text-[13px] uppercase tracking-[0.22em] text-muted"><MousePointerClick size={15} className="text-teal" /> Toque un módulo</Rise>
+      <div className="absolute right-[90px] top-[150px] w-[620px]">
         <AnimatePresence mode="wait">
-          <motion.div key={sel} className="float-card relative overflow-hidden px-9 py-8"
-            initial={{ opacity: 0, x: 40, rotateY: -20 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} exit={{ opacity: 0, x: -30, rotateY: 15 }} transition={{ duration: 0.5, ease: EASE }} style={{ transformPerspective: 1000 }}>
-            <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20" style={{ background: COLORS[sel] }} />
-            <p className="font-grotesk text-[14px] font-bold" style={{ color: COLORS[sel] }}>Módulo {m.n}</p>
-            <h3 className="mt-1 font-display text-[36px] font-extrabold leading-tight text-navy">{m.name}</h3>
-            <p className="mt-3 text-[19px] leading-snug text-muted">{m.summary}</p>
-            <ul className="mt-5 space-y-3">
+          <motion.div key={sel} className="float-card relative overflow-hidden px-10 py-9" style={{ transformPerspective: 1200 }}
+            initial={{ opacity: 0, x: 60, rotateY: -20 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} exit={{ opacity: 0, x: -30, rotateY: 15 }} transition={{ duration: 0.5, ease: EASE }}>
+            <motion.span className="absolute -right-12 -top-12 h-48 w-48 rounded-full" style={{ background: COLORS[sel] }} initial={{ scale: 0, opacity: 0.4 }} animate={{ scale: 1, opacity: 0.18 }} transition={{ duration: 0.8 }} />
+            <p className="font-grotesk text-[18px] font-bold" style={{ color: COLORS[sel] }}>Módulo {m.n}</p>
+            <h3 className="mt-1 font-display text-[42px] font-extrabold leading-[1.05] text-navy">{m.name}</h3>
+            <p className="mt-3 text-[22px] leading-snug text-muted">{m.summary}</p>
+            <ul className="mt-6 space-y-3.5">
               {m.items.map((it, k) => (
-                <motion.li key={it} className="flex gap-3 text-[18px] leading-snug text-ink" initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.07 }}>
-                  <span className="mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: COLORS[sel] }} />{it}
+                <motion.li key={it} className="flex gap-3 text-[21px] leading-snug text-ink" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.08 }}>
+                  <span className="mt-[9px] h-3 w-3 shrink-0 rounded-full" style={{ background: COLORS[sel] }} />{it}
                 </motion.li>
               ))}
             </ul>
             {m.note && (
-              <div className="mt-5 flex gap-3 rounded-[18px] bg-butter px-4 py-3 text-[15px] leading-snug text-ink">
-                <AlertTriangle size={20} className="mt-0.5 shrink-0 text-amber" /> {m.note}
+              <div className="mt-5 flex gap-3 rounded-[20px] bg-butter px-5 py-4 text-[17px] leading-snug text-ink">
+                <AlertTriangle size={22} className="mt-0.5 shrink-0 text-amber" /> {m.note}
               </div>
             )}
           </motion.div>

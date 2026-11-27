@@ -33,7 +33,7 @@ export default function Slide13(_: SlideProps) {
         <SlideHeader id={13} label="Marco teórico · Fundamentos" />
         <MaskText text="Conceptos que guían la gestión" stagger={0.06} delay={0.3} highlight={[0]} className="title-xl mt-5 text-[56px]" />
       </div>
-      <Rise delay={1.2} className="absolute left-[110px] top-[245px] flex items-center gap-2 font-grotesk text-[13px] uppercase tracking-[0.2em] text-muted"><MousePointerClick size={15} className="text-teal" /> Toque un concepto</Rise>
+      <Rise delay={1.2} className="absolute left-[110px] top-[245px] flex items-center gap-2 font-grotesk text-[16px] uppercase tracking-[0.2em] text-muted"><MousePointerClick size={15} className="text-teal" /> Toque un concepto</Rise>
 
       {C.map((k, i) => {
         const on = sel === i
@@ -42,7 +42,7 @@ export default function Slide13(_: SlideProps) {
             className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full px-3 text-center" style={{ left: k.x + 40, top: k.y, width: k.r * 2, height: k.r * 2, background: k.bg, zIndex: on ? 5 : 1 }}
             initial={{ scale: 0 }} animate={{ scale: on ? 1.15 : 1, y: on ? 0 : [0, -7, 0], boxShadow: on ? '0 30px 60px -20px rgba(21,50,79,.45)' : '0 10px 24px -16px rgba(21,50,79,.3)' }}
             transition={{ scale: { delay: on ? 0 : 0.3 + i * 0.07, type: 'spring', stiffness: 160, damping: 13 }, y: { duration: 4 + (i % 4), repeat: Infinity, ease: 'easeInOut' } }}>
-            <span className={`font-display font-extrabold leading-tight text-navy ${k.n.length > 14 ? 'text-[16px]' : 'text-[19px]'}`}>{k.n}</span>
+            <span className={`font-display font-extrabold leading-tight text-navy ${k.n.length > 14 ? 'text-[19px]' : 'text-[22px]'}`}>{k.n}</span>
           </motion.button>
         )
       })}
@@ -52,8 +52,8 @@ export default function Slide13(_: SlideProps) {
           <motion.div key={sel} className="float-card px-9 py-7" initial={{ opacity: 0, x: 40, rotate: 1.5 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.45, ease: EASE }}>
             <span className="inline-block h-3 w-16 rounded-full" style={{ background: c.bg }} />
             <h3 className="mt-3 font-display text-[36px] font-extrabold leading-tight text-navy">{c.full}</h3>
-            <p className="mt-3 text-[20px] leading-[1.5] text-ink">{c.d}</p>
-            <p className="mt-3 font-grotesk text-[14px] text-muted">{c.s}</p>
+            <p className="mt-3 text-[23px] leading-[1.5] text-ink">{c.d}</p>
+            <p className="mt-3 font-grotesk text-[17px] text-muted">{c.s}</p>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -65,7 +65,7 @@ export default function Slide13(_: SlideProps) {
         </svg>
         <div className="-mt-[78px] flex justify-between px-2">
           {RAI.map(([t, col], i) => (
-            <motion.span key={t} className="rounded-full px-5 py-2.5 font-display text-[18px] font-extrabold text-white" style={{ background: col }}
+            <motion.span key={t} className="rounded-full px-5 py-2.5 font-display text-[21px] font-extrabold text-white" style={{ background: col }}
               initial={{ scale: 0 }} animate={{ scale: 1, y: [0, i % 2 ? 8 : -8, 0] }} transition={{ scale: { delay: 1.5 + i * 0.15, type: 'spring' }, y: { duration: 4, repeat: Infinity } }}>{t}</motion.span>
           ))}
         </div>
@@ -78,7 +78,7 @@ export default function Slide13(_: SlideProps) {
             <motion.div key={t.t} className="flex flex-1 flex-col justify-end rounded-[30px_30px_14px_14px] px-5 pb-4 text-white" style={{ background: t.c }}
               initial={{ height: 0 }} animate={{ height: t.h }} transition={{ delay: 1.8 + i * 0.2, duration: 0.9, ease: EASE }}>
               <p className="font-display text-[24px] font-extrabold">{t.t}</p>
-              <p className="text-[14px] leading-snug">{t.d}</p>
+              <p className="text-[17px] leading-snug">{t.d}</p>
             </motion.div>
           ))}
         </div>

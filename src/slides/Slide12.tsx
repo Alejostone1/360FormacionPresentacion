@@ -21,7 +21,7 @@ function LayerArt({ i }: { i: number }) {
     </div>
   )
   if (i === 1) return (
-    <div className="grid h-full grid-cols-2 gap-3 p-5">{['Autenticación', 'Roles', 'Normativa', 'Alertas'].map((t) => <div key={t} className="grid place-items-center rounded-2xl bg-white/80 font-display text-[14px] font-extrabold text-teal">{t}</div>)}</div>
+    <div className="grid h-full grid-cols-2 gap-3 p-5">{['Autenticación', 'Roles', 'Normativa', 'Alertas'].map((t) => <div key={t} className="grid place-items-center rounded-2xl bg-white/80 font-display text-[17px] font-extrabold text-teal">{t}</div>)}</div>
   )
   return (
     <div className="grid h-full grid-cols-4 gap-2 p-5">{['usuarios', 'roles', 'expedientes', 'actuaciones', 'PIAR', 'anexos', 'auditoría'].map((t) => <div key={t} className="grid place-items-center rounded-xl bg-white/80 font-grotesk text-[11px] font-bold text-amber">{t}</div>)}</div>
@@ -36,7 +36,7 @@ export default function Slide12({ step }: SlideProps) {
       <div className="absolute left-[110px] top-[110px] w-[760px]">
         <SlideHeader id={12} label="Marco teórico · Tecnologías" />
         <MaskText text="Tres capas, una fuente institucional de información" stagger={0.06} delay={0.3} highlight={[4, 5]} className="title-xl mt-6 text-[58px] leading-[1.05]" />
-        <motion.p className="mt-6 text-[21px] leading-[1.5] text-ink" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
+        <motion.p className="mt-6 text-[23px] leading-[1.5] text-ink" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
           Arquitectura cliente-servidor desacoplada: las capas se comunican mediante HTTP/HTTPS y APIs REST, centralizan la información y permiten acceso concurrente desde cualquier navegador.
         </motion.p>
       </div>
@@ -64,7 +64,7 @@ export default function Slide12({ step }: SlideProps) {
         {LAYERS.map((l, i) => step >= i && (
           <motion.div key={'lab' + i} className="absolute -right-[40px] flex items-center gap-3" style={{ top: LY[i] - 30 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
             <span className="grid h-14 w-14 place-items-center rounded-full text-white" style={{ background: l.c }}><l.Icon size={26} /></span>
-            <div><p className="font-display text-[34px] font-extrabold leading-none text-navy">{l.tech}</p><p className="font-grotesk text-[13px] uppercase tracking-[0.2em] text-muted">{l.k}</p></div>
+            <div><p className="font-display text-[34px] font-extrabold leading-none text-navy">{l.tech}</p><p className="font-grotesk text-[16px] uppercase tracking-[0.2em] text-muted">{l.k}</p></div>
           </motion.div>
         ))}
       </div>
@@ -74,15 +74,15 @@ export default function Slide12({ step }: SlideProps) {
         <AnimatePresence mode="wait">
           {step < 3 ? (
             <motion.div key={focus} className="float-card px-8 py-6" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.45, ease: EASE }}>
-              <p className="font-grotesk text-[14px] font-bold uppercase tracking-[0.2em]" style={{ color: LAYERS[focus].c }}>{LAYERS[focus].k} · {LAYERS[focus].role}</p>
+              <p className="font-grotesk text-[17px] font-bold uppercase tracking-[0.2em]" style={{ color: LAYERS[focus].c }}>{LAYERS[focus].k} · {LAYERS[focus].role}</p>
               <p className="mt-1 font-display text-[40px] font-extrabold text-navy">{LAYERS[focus].tech}</p>
-              <ul className="mt-3 space-y-2">{LAYERS[focus].pts.map((p) => <li key={p} className="flex gap-3 text-[19px] leading-snug text-ink"><span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: LAYERS[focus].c }} />{p}</li>)}</ul>
+              <ul className="mt-3 space-y-2">{LAYERS[focus].pts.map((p) => <li key={p} className="flex gap-3 text-[22px] leading-snug text-ink"><span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: LAYERS[focus].c }} />{p}</li>)}</ul>
             </motion.div>
           ) : (
             <motion.div key="flow" className="float-card px-8 py-6" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
               <p className="eyebrow">Los datos viajan entre capas</p>
               <p className="mt-3 font-display text-[26px] font-extrabold leading-snug text-navy">React <span className="text-teal">⇄</span> Python (API REST) <span className="text-teal">⇄</span> MySQL</p>
-              <p className="mt-2 text-[18px] leading-snug text-ink">Cada vista consulta y registra información a través de la API; la base de datos es el repositorio único que elimina la dispersión documental.</p>
+              <p className="mt-2 text-[21px] leading-snug text-ink">Cada vista consulta y registra información a través de la API; la base de datos es el repositorio único que elimina la dispersión documental.</p>
             </motion.div>
           )}
         </AnimatePresence>

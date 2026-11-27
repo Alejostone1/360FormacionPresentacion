@@ -37,11 +37,11 @@ export default function Slide10({ step }: SlideProps) {
           <Rise delay={0.8}><p className="title-xl text-[64px] leading-none">2021–2026</p><p className="eyebrow !text-muted">español e inglés</p></Rise>
         </div>
         <Rise delay={1} className="mt-8 flex flex-wrap gap-2">
-          {SOURCES.map((s, i) => <motion.span key={s} className="chip px-4 py-2 font-display text-[16px] font-bold text-navy" animate={{ y: [0, -5, 0] }} transition={{ duration: 3 + i * 0.4, repeat: Infinity }}>{s}</motion.span>)}
+          {SOURCES.map((s, i) => <motion.span key={s} className="chip px-4 py-2 font-display text-[19px] font-bold text-navy" animate={{ y: [0, -5, 0] }} transition={{ duration: 3 + i * 0.4, repeat: Infinity }}>{s}</motion.span>)}
         </Rise>
         <Rise delay={1.2} className="mt-7">
           <p className="eyebrow mb-3">Matriz de variables (Excel)</p>
-          <div className="flex flex-wrap gap-2">{FIELDS.map((f) => <span key={f} className="rounded-full bg-sky/80 px-3 py-1 text-[15px] text-blue">{f}</span>)}</div>
+          <div className="flex flex-wrap gap-2">{FIELDS.map((f) => <span key={f} className="rounded-full bg-sky/80 px-3 py-1 text-[18px] text-blue">{f}</span>)}</div>
         </Rise>
       </div>
 
@@ -53,7 +53,7 @@ export default function Slide10({ step }: SlideProps) {
             style={{ left: BASKET[i].x, top: BASKET[i].y - 230, background: c.bg }}
             initial={{ opacity: 0, y: 80 }} animate={{ opacity: 1, y: 0, scale: sel === i ? 1.04 : 1 }} exit={{ opacity: 0 }} transition={{ delay: i * 0.12, duration: 0.7, ease: EASE }}>
             <p className="font-display text-[56px] font-extrabold leading-none" style={{ color: c.c }}>{c.studies.length}</p>
-            <p className="mt-1 font-display text-[17px] font-extrabold leading-tight text-navy">{c.t}</p>
+            <p className="mt-1 font-display text-[20px] font-extrabold leading-tight text-navy">{c.t}</p>
           </motion.button>
         ))}
       </AnimatePresence>
@@ -74,8 +74,8 @@ export default function Slide10({ step }: SlideProps) {
         {sorted && (
           <motion.div key={sel} className="absolute bottom-[125px] left-[810px] w-[1020px] rounded-[26px] px-7 py-4" style={{ background: 'rgba(255,255,255,.7)' }}
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-            <p className="text-[17px] leading-snug text-ink"><b style={{ color: CATS[sel].c }}>{CATS[sel].t}.</b> {CATS[sel].why}</p>
-            <p className="mt-1.5 text-[14px] leading-snug text-muted">{CATS[sel].studies.join(' · ')}</p>
+            <p className="text-[20px] leading-snug text-ink"><b style={{ color: CATS[sel].c }}>{CATS[sel].t}.</b> {CATS[sel].why}</p>
+            <p className="mt-1.5 text-[17px] leading-snug text-muted">{CATS[sel].studies.join(' · ')}</p>
           </motion.div>
         )}
       </AnimatePresence>

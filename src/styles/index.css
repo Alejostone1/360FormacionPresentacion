@@ -105,6 +105,4 @@ body { font-family: var(--font-sans); }
 @keyframes pulse-ring { 0% { scale: .85; opacity: .7 } 100% { scale: 1.9; opacity: 0 } }
 .pulse-ring { animation: pulse-ring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
-}
+
